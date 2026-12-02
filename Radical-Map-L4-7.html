@@ -1,0 +1,297 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Radical Map L4–7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: sticky "character card" bar on top, a city map of radical houses below; each neighborhood is a district color. */
+:root{
+  --paper:#eef2ec; --street:#d5ddd2; --ink:#1d2b2a; --muted:#5a6b66; --house:#ffffff; --line:#c3cdc0;
+  --d1:#7b5cc4; --d1-soft:#ece6fa; --d2:#14907f; --d2-soft:#d5f0eb; --d3:#cc4f7a; --d3-soft:#fae0e9;
+  --ok:#1f8a55; --ok-soft:#dcf2e4; --bad:#c0392b; --bad-soft:#fbe1dd; --glow:#ffd84d; --focus:#2676ad;
+  --card:#fffdf6; --card-edge:#1d2b2a; --dc:var(--d1); --dc-soft:var(--d1-soft);
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --han:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141b1a; --street:#1f2a28; --ink:#e7efeb; --muted:#9db0aa; --house:#1b2422; --line:#33433f;
+  --d1:#ad94f2; --d1-soft:#2a2240; --d2:#5fd0bf; --d2-soft:#15332f; --d3:#f08bae; --d3-soft:#3b1d28;
+  --ok:#5fd394; --ok-soft:#173726; --bad:#ff8a7c; --bad-soft:#3e1d19; --glow:#ffd84d; --focus:#7cb9e8;
+  --card:#202a28; --card-edge:#e7efeb; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141b1a; --street:#1f2a28; --ink:#e7efeb; --muted:#9db0aa; --house:#1b2422; --line:#33433f;
+  --d1:#ad94f2; --d1-soft:#2a2240; --d2:#5fd0bf; --d2-soft:#15332f; --d3:#f08bae; --d3-soft:#3b1d28;
+  --ok:#5fd394; --ok-soft:#173726; --bad:#ff8a7c; --bad-soft:#3e1d19; --glow:#ffd84d; --focus:#7cb9e8;
+  --card:#202a28; --card-edge:#e7efeb; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--body);
+  background-image:linear-gradient(var(--street) 2px,transparent 2px),linear-gradient(90deg,var(--street) 2px,transparent 2px);background-size:96px 96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,p{margin:0}
+.han{font-family:var(--han)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Header */
+.top{display:grid;gap:12px;margin-bottom:16px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:800 clamp(34px,6vw,56px)/1 var(--display);letter-spacing:-.03em;text-wrap:balance}
+h1 .han{font-weight:700;letter-spacing:0;margin-right:.15em}
+.sub{color:var(--muted);font-size:15px}
+.howto{max-width:68ch;color:var(--ink)}
+.hoods{display:flex;flex-wrap:wrap;gap:8px}
+.hood-btn{border:2px solid var(--line);background:var(--house);border-radius:999px;padding:7px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.hood-btn .dot{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.hood-btn .cnt{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.hood-btn[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.hood-btn[aria-pressed="true"] .cnt{color:inherit;opacity:.8}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.toggle{display:flex;gap:8px;align-items:center;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--ink)}
+.linkbtn{border:0;background:none;padding:4px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.linkbtn.armed{color:var(--bad);font-weight:700}
+
+/* Play bar (sticky) */
+.play{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:10px 0 12px;margin-bottom:8px;border-bottom:2px dashed var(--line)}
+.play-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.cardstack{position:relative;width:118px;height:132px}
+.cardstack::before,.cardstack::after{content:"";position:absolute;inset:0;border:2px solid var(--card-edge);border-radius:14px;background:var(--card);opacity:.5}
+.cardstack::before{transform:rotate(-6deg) translate(-4px,4px)} .cardstack::after{transform:rotate(4deg) translate(3px,2px);opacity:.7}
+.card{position:absolute;inset:0;z-index:1;border:2px solid var(--card-edge);border-radius:14px;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 var(--card-edge)}
+.card .ch{font:700 78px/1 var(--han)}
+.card.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px) rotate(-2deg)}40%{transform:translateX(6px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.status{display:grid;gap:6px;min-width:0}
+.meter{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.bar{flex:1 1 140px;height:10px;border-radius:99px;background:var(--street);overflow:hidden;min-width:100px}
+.bar i{display:block;height:100%;width:0;background:var(--dc);border-radius:99px;transition:width .35s}
+.streak{font-weight:800;color:var(--ink)}
+.streak.hot{color:var(--d1)}
+.msg{min-height:3em;font-size:22px;line-height:1.45}
+.msg b{font-weight:800}
+.msg .py{font-weight:700}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.info{color:var(--ink)}
+.msg .w{font-family:var(--han);font-weight:700;font-size:1.25em}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.sm{border:2px solid var(--line);background:var(--house);border-radius:10px;padding:4px 12px;font-size:14px;font-weight:700}
+
+/* Map */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 14px;padding-top:8px}
+.house{--c:var(--d1);--cs:var(--d1-soft);position:relative;border:0;padding:0;background:none;text-align:center;display:grid;grid-template-rows:auto 1fr;color:var(--ink)}
+.house[data-hood="2"]{--c:var(--d2);--cs:var(--d2-soft)} .house[data-hood="3"]{--c:var(--d3);--cs:var(--d3-soft)}
+.roof{background:var(--c);clip-path:polygon(50% 0,100% 50%,100% 100%,0 100%,0 50%);padding:34px 8px 6px;color:#fff;display:grid;justify-items:center}
+.roof .rad{font:700 40px/1.05 var(--han)}
+.roof .mean{font:700 13px/1.2 var(--body);letter-spacing:.02em;min-height:1.2em}
+.hide-meanings .roof .mean{visibility:hidden}
+.body{background:var(--house);border:2px solid var(--c);border-top:0;border-radius:0 0 10px 10px;min-height:78px;padding:8px 6px 22px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;justify-content:center;position:relative}
+.body .door{position:absolute;bottom:0;left:50%;width:22px;height:30px;transform:translateX(-50%);border:2px solid var(--c);border-bottom:0;border-radius:11px 11px 0 0;background:var(--cs);opacity:.55;pointer-events:none}
+.chip{position:relative;z-index:1;font:700 34px/1 var(--han);padding:6px 7px;border-radius:7px;background:var(--cs);border:1px solid var(--c)}
+.chip.pop{animation:pop .45s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.slots{position:absolute;z-index:1;right:7px;bottom:4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.house:hover .body,.house:focus-visible .body{background:var(--cs)}
+.house:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:10px}
+.house.wrong{animation:shake .4s}
+.house.wrong .body{background:var(--bad-soft);border-color:var(--bad)}
+.house.glow .roof{animation:glow 1s ease-in-out infinite alternate}
+.house.glow .body{box-shadow:0 0 0 4px var(--glow)}
+@keyframes glow{to{filter:brightness(1.25) drop-shadow(0 0 6px var(--glow))}}
+.house.full .slots{color:var(--ok);font-weight:800}
+.house.full .slots::before{content:"★ "}
+.house.full .body{border-style:solid;background:var(--cs)}
+.flyer{position:fixed;z-index:20;pointer-events:none;font:700 78px/1 var(--han);color:var(--ink);transition:transform .55s cubic-bezier(.5,0,.3,1),opacity .55s}
+
+/* Finish panel */
+.done{border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:clamp(18px,3vw,28px);display:grid;gap:12px;margin:8px 0 18px;box-shadow:0 6px 0 var(--ink)}
+.done h2{font:800 clamp(26px,4vw,36px)/1.1 var(--display)}
+.done .stats{font-size:18px}
+.done .missed{font:700 28px/1.4 var(--han);letter-spacing:.12em}
+.big{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 18px;font-weight:800}
+.big.alt{background:var(--house);color:var(--ink)}
+.legend{margin-top:26px;color:var(--muted);font-size:14px;max-width:70ch}
+
+@media (max-width:560px){
+  .map{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .chip{font-size:28px;padding:5px 6px}
+  .cardstack{width:92px;height:104px}
+  .card .ch,.flyer{font-size:60px}
+  .roof .rad{font-size:34px}
+  .msg{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1><span class="han">部首地图</span>Radical Map</h1><span class="sub">Chinese 1 · Lessons 4–7 · 23 radicals · 65 characters</span></div>
+    <p class="howto">A character card appears at the top. Find its radical and <b>tap the house it lives in</b>. Every correct card moves in, and your map fills up. Wrong tap? You get a hint about where the radical is, then what it means.</p>
+    <div class="hoods" id="hoods" role="group" aria-label="Choose a neighborhood"></div>
+    <div class="tools">
+      <label class="toggle"><input type="checkbox" id="hideMean"> Challenge: hide the radical meanings</label>
+      <button type="button" class="linkbtn" id="resetBtn">Start this map over</button>
+    </div>
+  </header>
+
+  <section class="play" id="play" aria-label="Current card">
+    <div class="play-in">
+      <div class="cardstack"><div class="card" id="card"><span class="ch" id="cardCh" lang="zh">说</span></div></div>
+      <div class="status">
+        <div class="meter"><span id="count">0 / 0 moved in</span><span class="bar" aria-hidden="true"><i id="barFill"></i></span><span class="streak" id="streak">Streak 0</span></div>
+        <p class="msg info" id="msg" aria-live="polite">Which house does this character live in?</p>
+        <div class="actions"><button type="button" class="sm" id="skipBtn">Skip for now</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="done" id="done" hidden aria-live="polite"></section>
+  <section class="map" id="map" aria-label="Radical houses"></section>
+
+</div>
+
+<script>
+/* [char, pinyin, meaning, word, where the radical is] */
+var HOODS=[
+ {n:1,name:"Neighborhood 1",zh:"一区"},{n:2,name:"Neighborhood 2",zh:"二区"},{n:3,name:"Neighborhood 3",zh:"三区"},{n:0,name:"Whole map",zh:"全图"}];
+var R=[
+ {r:"亻",m:"Person",h:1,c:[["位","wèi","(polite measure word for people)","一位老师","left"],["但","dàn","but","但是","left"],["候","hòu","time","时候","left"],["便","biàn","convenient","方便","left"]]},
+ {r:"囗",m:"Enclosure",h:1,c:[["因","yīn","because","因为","enclose"],["图","tú","picture","图书馆","enclose"],["回","huí","to return","回家","enclose"]]},
+ {r:"辶",m:"Walking",h:1,c:[["进","jìn","to enter","进来","wrap"]]},
+ {r:"忄",m:"Heart (left)",h:1,c:[["快","kuài","fast; happy","快乐","left"],["慢","màn","slow","慢一点儿","left"],["懂","dǒng","to understand","听懂","left"]]},
+ {r:"纟",m:"Silk",h:1,c:[["绍","shào","(in 介绍) to introduce","介绍","left"],["给","gěi","to give; for","给你","left"],["级","jí","grade; level","二年级","left"],["练","liàn","to practice","练习","left"],["纸","zhǐ","paper","一张纸","left"]]},
+ {r:"木",m:"Wood",h:1,c:[["杯","bēi","cup","一杯茶","left"],["校","xiào","school","学校","left"],["枝","zhī","(measure word for pens)","一枝笔","left"]]},
+ {r:"目",m:"Eyes",h:1,c:[["睡","shuì","to sleep","睡觉","left"],["看","kàn","to look; to watch","看书","bottom"]]},
+ {r:"又",m:"Again",h:1,c:[["对","duì","right; correct","对不起","left"],["难","nán","difficult","很难","left"]]},
+ {r:"女",m:"Female",h:2,c:[["要","yào","to want","要不要","bottom"],["始","shǐ","to begin","开始","left"]]},
+ {r:"日",m:"Sun",h:2,c:[["时","shí","time","时候","left"],["昨","zuó","yesterday","昨天","left"],["早","zǎo","early; morning","早上","top"]]},
+ {r:"艹",m:"Plant, flower",h:2,c:[["茶","chá","tea","喝茶","top"],["节","jié","(measure word for class periods)","一节课","top"]]},
+ {r:"冂",m:"Half enclosure",h:2,c:[["周","zhōu","week","周末","around"]]},
+ {r:"彳",m:"Step",h:2,c:[["得","de","(particle)","觉得","left"]]},
+ {r:"刂",m:"Knife",h:2,c:[["别","bié","other; don’t","别人","right"]]},
+ {r:"足",m:"Foot",h:2,c:[["跳","tiào","to jump","跳舞","foot"],["跟","gēn","with","跟我","foot"]]},
+ {r:"王",m:"King (𤣩)",h:2,c:[["玩","wán","to have fun; to play","好玩儿","king"]]},
+ {r:"口",m:"Mouth",h:3,c:[["吧","ba","(particle for suggestions)","我们走吧","left"],["呀","ya","(softening particle)","是呀","left"],["喝","hē","to drink","喝茶","left"],["喂","wèi","hello (on the phone)","喂，你好","left"],["哪","nǎ","which","哪儿","left"],["听","tīng","to listen","听音乐","left"],["唱","chàng","to sing","唱歌","left"],["啊","a","(particle)","好啊","left"],["咖","kā","(in 咖啡) coffee","咖啡","left"],["啡","fēi","(in 咖啡) coffee","咖啡","left"]]},
+ {r:"讠",m:"Speech",h:3,c:[["说","shuō","to speak","说话","left"],["话","huà","words; speech","电话","left"],["课","kè","class; lesson","上课","left"],["试","shì","to try; test","考试","left"],["语","yǔ","language","语法","left"],["词","cí","word","生词","left"]]},
+ {r:"心",m:"Heart (bottom)",h:3,c:[["想","xiǎng","to want; to think","我想去","bottom"],["意","yì","meaning","有意思","bottom"],["思","sī","thought","意思","bottom"],["您","nín","you (polite)","您好","bottom"],["念","niàn","to read aloud","念课文","bottom"]]},
+ {r:"宀",m:"Roof (building)",h:3,c:[["客","kè","guest","别客气","top"],["容","róng","to hold","容易","top"]]},
+ {r:"阝",m:"Place",h:3,c:[["那","nà","that","那个","right"]]},
+ {r:"扌",m:"Hand, action",h:3,c:[["打","dǎ","to hit; to make (a call)","打电话","left"],["找","zhǎo","to look for","找人","left"]]},
+ {r:"⺮",m:"Bamboo",h:3,c:[["算","suàn","to calculate","算了","top"],["等","děng","to wait","等一下","top"],["第","dì","(ordinal prefix)","第一","top"]]}
+];
+var WHERE={left:"on the <b>left side</b>",right:"on the <b>right side</b>",top:"on the <b>top</b>",bottom:"at the <b>bottom</b>",
+  wrap:"wrapped around the <b>bottom and left</b>",around:"around the <b>top and both sides</b>",enclose:"all the way <b>around</b> it",foot:"on the <b>left side</b> (written as ⻊)",king:"on the <b>left side</b> (a narrow 王, written as 𤣩)"};
+var TWINS=[["心","忄","both mean heart"],["口","囗","look alike, but 囗 goes all the way around"],["冂","囗","look alike, but 囗 is closed at the bottom"]];
+
+var $=function(id){return document.getElementById(id);};
+var STORE="zhu-radical-map-l4-7-v1";
+var st={hood:1,hide:false,maps:{}};
+try{ var s=JSON.parse(localStorage.getItem(STORE)||"null"); if(s&&s.maps) st=s; }catch(e){}
+function save(){ try{ localStorage.setItem(STORE,JSON.stringify(st)); }catch(e){} }
+
+var CH={}; R.forEach(function(x,i){ x.i=i; x.c.forEach(function(c){ CH[c[0]]={c:c[0],py:c[1],en:c[2],word:c[3],pos:c[4],ri:i}; }); });
+function radsOf(h){ return R.filter(function(x){ return h===0||x.h===h; }); }
+function charsOf(h){ var a=[]; radsOf(h).forEach(function(x){ x.c.forEach(function(c){ a.push(c[0]); }); }); return a; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function mapState(h){ var k="h"+h; if(!st.maps[k]) st.maps[k]={placed:[],deck:shuffle(charsOf(h)),missed:[],streak:0,best:0,review:false}; return st.maps[k]; }
+
+var cur=null, wrongs=0;
+function hoodColor(h){ return h===2?"var(--d2)":h===3?"var(--d3)":"var(--d1)"; }
+
+function renderHoods(){
+  $("hoods").innerHTML=HOODS.map(function(H){ var ms=mapState(H.n), tot=charsOf(H.n).length;
+    return '<button type="button" class="hood-btn" data-h="'+H.n+'" aria-pressed="'+(st.hood===H.n)+'" style="--c:'+(H.n?hoodColor(H.n):"conic-gradient(var(--d1) 0 33%,var(--d2) 0 66%,var(--d3) 0)")+'"><span class="dot"></span>'+H.name+' <span class="han">'+H.zh+'</span><span class="cnt">'+ms.placed.length+'/'+tot+'</span></button>'; }).join("");
+}
+$("hoods").addEventListener("click",function(e){ var b=e.target.closest(".hood-btn"); if(!b) return; st.hood=+b.dataset.h; save(); renderAll(); });
+
+function renderMap(){
+  var ms=mapState(st.hood), placed={}; ms.placed.forEach(function(c){ placed[c]=1; });
+  $("map").innerHTML=radsOf(st.hood).map(function(x){
+    var have=x.c.filter(function(c){ return placed[c[0]]; });
+    return '<button type="button" class="house'+(have.length===x.c.length?" full":"")+'" id="house-'+x.i+'" data-i="'+x.i+'" data-hood="'+x.h+'" aria-label="Radical '+x.r+', '+x.m+'">'+
+      '<span class="roof"><span class="rad han">'+x.r+'</span><span class="mean">'+x.m+'</span></span>'+
+      '<span class="body"><span class="door"></span>'+have.map(function(c){ return '<span class="chip" title="'+c[1]+' · '+c[2]+'">'+c[0]+'</span>'; }).join("")+
+      '<span class="slots">'+have.length+' / '+x.c.length+'</span></span></button>'; }).join("");
+}
+$("map").addEventListener("click",function(e){ var h=e.target.closest(".house"); if(!h||!cur) return; choose(+h.dataset.i,h); });
+
+function setMsg(cls,html){ var m=$("msg"); m.className="msg "+cls; m.innerHTML=html; }
+function updateMeter(){
+  var ms=mapState(st.hood), tot=charsOf(st.hood).length;
+  $("count").textContent=ms.placed.length+" / "+tot+" moved in";
+  $("barFill").style.width=(tot?ms.placed.length/tot*100:0)+"%";
+  var sk=$("streak"); sk.textContent="Streak "+ms.streak+(ms.best>2?" · best "+ms.best:""); sk.classList.toggle("hot",ms.streak>=5);
+  document.documentElement.style.setProperty("--dc",st.hood?hoodColor(st.hood):"var(--d2)");
+}
+function nextCard(){
+  var ms=mapState(st.hood); wrongs=0; clearGlow();
+  cur=ms.deck.length?ms.deck[0]:null;
+  if(!cur){ finish(); return; }
+  $("play").hidden=false; $("done").hidden=true;
+  $("cardCh").textContent=cur;
+  if(!$("msg").classList.contains("ok")) setMsg("info","Which house does <span class=\"w\">"+cur+"</span> live in? Tap it on the map.");
+}
+function clearGlow(){ document.querySelectorAll(".house.glow").forEach(function(h){ h.classList.remove("glow"); }); }
+
+function choose(i,houseEl){
+  var info=CH[cur], ms=mapState(st.hood);
+  if(i===info.ri){
+    if(wrongs===0){ ms.streak++; ms.best=Math.max(ms.best,ms.streak); } else { ms.streak=0; if(ms.missed.indexOf(cur)<0) ms.missed.push(cur); }
+    ms.deck.shift(); ms.placed.push(cur); save();
+    var placedChar=cur, x=R[i];
+    fly(houseEl,function(){
+      renderMap(); var chips=$("house-"+i).querySelectorAll(".chip"); var last=chips[chips.length-1]; if(last) last.classList.add("pop");
+      renderHoods(); updateMeter();
+    });
+    var praise=wrongs?"Got it.":["Nice!","Yes!","Correct!","Great eye!","Exactly!"][Math.floor(Math.random()*5)];
+    if(wrongs===0 && ms.streak>0 && ms.streak%5===0) praise="Streak of "+ms.streak+"!";
+    setMsg("ok","<b>"+praise+"</b> <span class=\"w\">"+placedChar+"</span> <span class=\"py\">"+info.py+"</span> · "+info.en+" · <span class=\"w\">"+info.word+"</span>. Its radical "+x.r+" ("+x.m.toLowerCase()+") is "+WHERE[info.pos]+".");
+    cur=null; setTimeout(nextCard, matchMedia("(prefers-reduced-motion:reduce)").matches?50:520);
+    return;
+  }
+  wrongs++; ms.streak=0; save(); updateMeter();
+  houseEl.classList.remove("wrong"); void houseEl.offsetWidth; houseEl.classList.add("wrong");
+  var card=$("card"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+  setTimeout(function(){ houseEl.classList.remove("wrong"); },600);
+  var picked=R[i].r, right=R[info.ri], twin=TWINS.find(function(t){ return (t[0]===picked&&t[1]===right.r)||(t[1]===picked&&t[0]===right.r); });
+  var lead=twin?"<b>So close!</b> "+twin[0]+" and "+twin[1]+" "+twin[2]+", but <span class=\"w\">"+cur+"</span> uses the other one. ":"<b>Not "+picked+".</b> ";
+  if(wrongs===1) setMsg("bad",lead+"Hint: the radical of <span class=\"w\">"+cur+"</span> is "+WHERE[info.pos]+".");
+  else if(wrongs===2) setMsg("bad",lead+"Hint: it is "+WHERE[info.pos]+", and it means <b>“"+right.m.toLowerCase()+"”</b>.");
+  else { setMsg("bad",lead+"The glowing house is the one. Tap it to move <span class=\"w\">"+cur+"</span> in."); clearGlow(); var g=$("house-"+info.ri); g.classList.add("glow"); g.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+function fly(houseEl,done){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){ done(); return; }
+  var from=$("cardCh").getBoundingClientRect(), body=houseEl.querySelector(".body").getBoundingClientRect();
+  var f=document.createElement("span"); f.className="flyer"; f.textContent=cur; f.style.left=from.left+"px"; f.style.top=from.top+"px";
+  document.body.appendChild(f);
+  var dx=body.left+body.width/2-(from.left+from.width/2), dy=body.top+body.height/2-(from.top+from.height/2);
+  requestAnimationFrame(function(){ f.style.transform="translate("+dx+"px,"+dy+"px) scale(.3)"; f.style.opacity=".4"; });
+  setTimeout(function(){ f.remove(); done(); },540);
+}
+$("skipBtn").addEventListener("click",function(){ if(!cur) return; var ms=mapState(st.hood); ms.deck.push(ms.deck.shift()); ms.streak=0; save(); updateMeter(); setMsg("info","Skipped. <span class=\"w\">"+cur+"</span> will come back later."); nextCard(); });
+
+function finish(){
+  var ms=mapState(st.hood), tot=charsOf(st.hood).length, first=tot-ms.missed.length, H=HOODS.find(function(h){ return h.n===st.hood; });
+  $("play").hidden=true; var d=$("done"); d.hidden=false;
+  var nextH=st.hood&&st.hood<3?st.hood+1:(st.hood===3?0:null);
+  d.innerHTML='<h2>'+(ms.review?"Review finished!":H.name+" is complete!")+'</h2>'+
+    '<p class="stats">'+(ms.review?"You moved your tricky characters back in. ":"All "+tot+" characters moved in. ")+'<b>'+(ms.review?"":first+" of "+tot+" on the first try.")+'</b> Best streak: '+ms.best+'.</p>'+
+    (ms.missed.length?'<p>These needed a hint. Practice them again:</p><p class="missed">'+ms.missed.join(" ")+'</p>':'<p>No hints needed. Excellent!</p>')+
+    '<div class="actions">'+(ms.missed.length?'<button type="button" class="big" id="reviewBtn">Practice these '+ms.missed.length+' again</button>':'')+
+    (nextH!==null?'<button type="button" class="big'+(ms.missed.length?' alt':'')+'" id="nextBtn">Go to '+HOODS.find(function(h){return h.n===nextH;}).name+'</button>':'')+
+    '<button type="button" class="big alt" id="againBtn">Play this map again</button></div>';
+  if($("reviewBtn")) $("reviewBtn").onclick=function(){ var m=ms.missed.slice(); ms.placed=ms.placed.filter(function(c){ return m.indexOf(c)<0; }); ms.deck=shuffle(m); ms.missed=[]; ms.review=true; ms.streak=0; save(); renderAll(); };
+  if($("nextBtn")) $("nextBtn").onclick=function(){ st.hood=nextH; save(); renderAll(); window.scrollTo({top:0,behavior:"smooth"}); };
+  $("againBtn").onclick=function(){ restart(); };
+}
+function restart(){ delete st.maps["h"+st.hood]; save(); setMsg("info",""); renderAll(); }
+(function(){ var b=$("resetBtn"), t=null, lbl=b.textContent;
+  b.addEventListener("click",function(){ if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent="Tap again to empty this map"; t=setTimeout(function(){ b.classList.remove("armed"); b.textContent=lbl; },4000); return; }
+    clearTimeout(t); b.classList.remove("armed"); b.textContent=lbl; restart(); }); })();
+$("hideMean").addEventListener("change",function(){ st.hide=this.checked; save(); document.body.classList.toggle("hide-meanings",st.hide); });
+
+function renderAll(){ $("hideMean").checked=!!st.hide; document.body.classList.toggle("hide-meanings",!!st.hide); renderHoods(); renderMap(); updateMeter(); setMsg("info",""); nextCard(); }
+renderAll();
+</script>
+</body></html>

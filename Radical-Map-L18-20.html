@@ -1,0 +1,469 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Radical Map L18–20</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: sticky "character card" bar on top, a city map of radical houses below; each neighborhood is a district color. */
+:root{
+  --paper:#eef2ec; --street:#d5ddd2; --ink:#1d2b2a; --muted:#5a6b66; --house:#ffffff; --line:#c3cdc0;
+  --d1:#9b3d8f; --d1-soft:#f5e1f1; --d2:#17879b; --d2-soft:#d6eff3; --d3:#5f8a1f; --d3-soft:#e6f1d3;
+  --ok:#1f8a55; --ok-soft:#dcf2e4; --bad:#c0392b; --bad-soft:#fbe1dd; --glow:#ffd84d; --focus:#2676ad;
+  --card:#fffdf6; --card-edge:#1d2b2a; --py:#1f5fbf; --def:#b0561a; --dc:var(--d1); --dc-soft:var(--d1-soft);
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --han:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141b1a; --street:#1f2a28; --ink:#e7efeb; --muted:#9db0aa; --house:#1b2422; --line:#33433f;
+  --d1:#d98bcd; --d1-soft:#3a1d36; --d2:#5fc6d8; --d2-soft:#15323a; --d3:#a8cf63; --d3-soft:#26341a;
+  --ok:#5fd394; --ok-soft:#173726; --bad:#ff8a7c; --bad-soft:#3e1d19; --glow:#ffd84d; --focus:#7cb9e8;
+  --card:#202a28; --card-edge:#e7efeb; --py:#8ab8ff; --def:#f4a261; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141b1a; --street:#1f2a28; --ink:#e7efeb; --muted:#9db0aa; --house:#1b2422; --line:#33433f;
+  --d1:#d98bcd; --d1-soft:#3a1d36; --d2:#5fc6d8; --d2-soft:#15323a; --d3:#a8cf63; --d3-soft:#26341a;
+  --ok:#5fd394; --ok-soft:#173726; --bad:#ff8a7c; --bad-soft:#3e1d19; --glow:#ffd84d; --focus:#7cb9e8;
+  --card:#202a28; --card-edge:#e7efeb; --py:#8ab8ff; --def:#f4a261; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--body);
+  background-image:linear-gradient(var(--street) 2px,transparent 2px),linear-gradient(90deg,var(--street) 2px,transparent 2px);background-size:96px 96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,p{margin:0}
+.han{font-family:var(--han)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Header */
+.top{display:grid;gap:12px;margin-bottom:16px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:800 clamp(34px,6vw,56px)/1 var(--display);letter-spacing:-.03em;text-wrap:balance}
+h1 .han{font-weight:700;letter-spacing:0;margin-right:.15em}
+.sub{color:var(--muted);font-size:15px}
+.howto{max-width:68ch;color:var(--ink)}
+.hoods{display:flex;flex-wrap:wrap;gap:8px}
+.hood-btn{border:2px solid var(--line);background:var(--house);border-radius:999px;padding:7px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.hood-btn .dot{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.hood-btn .cnt{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.hood-btn[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.hood-btn[aria-pressed="true"] .cnt{color:inherit;opacity:.8}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.toggle{display:flex;gap:8px;align-items:center;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--ink)}
+.linkbtn{border:0;background:none;padding:4px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.linkbtn.armed{color:var(--bad);font-weight:700}
+
+/* Play bar (sticky) */
+.play{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:10px 0 12px;margin-bottom:8px;border-bottom:2px dashed var(--line)}
+.play-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.cardstack{position:relative;width:118px;height:132px}
+.cardstack::before,.cardstack::after{content:"";position:absolute;inset:0;border:2px solid var(--card-edge);border-radius:14px;background:var(--card);opacity:.5}
+.cardstack::before{transform:rotate(-6deg) translate(-4px,4px)} .cardstack::after{transform:rotate(4deg) translate(3px,2px);opacity:.7}
+.card{position:absolute;inset:0;z-index:1;border:2px solid var(--card-edge);border-radius:14px;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 var(--card-edge)}
+.card .ch{font:700 78px/1 var(--han)}
+.card.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px) rotate(-2deg)}40%{transform:translateX(6px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.status{display:grid;gap:6px;min-width:0}
+.meter{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.bar{flex:1 1 140px;height:10px;border-radius:99px;background:var(--street);overflow:hidden;min-width:100px}
+.bar i{display:block;height:100%;width:0;background:var(--dc);border-radius:99px;transition:width .35s}
+.streak{font-weight:800;color:var(--ink)}
+.streak.hot{color:var(--d1)}
+.msg{min-height:3em;font-size:22px;line-height:1.45}
+.msg b{font-weight:800}
+.msg .py{font-weight:700}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.info{color:var(--ink)}
+.msg .w{font-family:var(--han);font-weight:700;font-size:1.25em}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.sm{border:2px solid var(--line);background:var(--house);border-radius:10px;padding:4px 12px;font-size:14px;font-weight:700}
+
+.cardinfo{font-size:26px;line-height:1.35;margin:0}
+.cardinfo .iw{font:700 1.1em/1.2 var(--han);color:var(--ink)}
+.cardinfo .ipy{color:var(--py);font-weight:800}
+.cardinfo .ien{color:var(--def);font-weight:700}
+.msg{min-height:1.6em}
+/* Radical Challenge */
+.quiz{margin-top:30px;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:clamp(16px,3vw,28px);display:grid;gap:14px;box-shadow:0 6px 0 var(--ink)}
+.quiz h2{font:800 clamp(24px,4vw,34px)/1.15 var(--display);text-wrap:balance}
+.quiz h2 .han{margin-right:.2em}
+.qlock{color:var(--muted);font-weight:700}
+.qrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qrow input{border:2px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;background:var(--house);color:var(--ink);min-width:0;flex:1 1 220px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.timer{font:800 40px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.qch{font:700 clamp(84px,18vw,136px)/1.1 var(--han);text-align:center}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qopt{border:3px solid var(--line);background:var(--house);color:var(--ink);border-radius:14px;padding:10px 6px;display:grid;justify-items:center;gap:2px}
+.qopt:hover{border-color:var(--ink)}
+.qopt .r{font:700 42px/1.1 var(--han)} .qopt .m{font-size:14px;font-weight:700;color:var(--muted)}
+.hide-meanings .qopt .m{visibility:hidden}
+.qopt.right{border-color:var(--ok);background:var(--ok-soft)} .qopt.wrongpick{border-color:var(--bad);background:var(--bad-soft)}
+.qfb{min-height:1.5em;font-weight:800;font-size:19px}
+.qfb.ok{color:var(--ok)} .qfb.bad{color:var(--bad)}
+.qres{font-size:20px} .qres b{font:800 30px var(--display)}
+.board{display:grid;gap:8px;border-top:2px dashed var(--line);padding-top:14px}
+.board h3{margin:0;font:800 21px var(--display)}
+.board ol{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.board li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--house);border:2px solid var(--line);border-radius:10px;padding:7px 12px;font-variant-numeric:tabular-nums}
+.board li.me{border-color:var(--ink)}
+.board li:nth-child(1) .rk{color:#c9a000} .board li:nth-child(2) .rk{color:#8a99a6} .board li:nth-child(3) .rk{color:#b06a2a}
+.board .rk{font:800 18px var(--display)} .board .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700} .board .tm{font-weight:800} .board .wr{color:var(--muted);font-size:14px}
+.board .note{font-size:14px;color:var(--muted);margin:0}
+.board .empty{color:var(--muted);font-style:italic}
+
+/* Map */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 14px;padding-top:8px}
+.house{--c:var(--d1);--cs:var(--d1-soft);position:relative;border:0;padding:0;background:none;text-align:center;display:grid;grid-template-rows:auto 1fr;color:var(--ink)}
+.house[data-hood="2"]{--c:var(--d2);--cs:var(--d2-soft)} .house[data-hood="3"]{--c:var(--d3);--cs:var(--d3-soft)}
+.roof{background:var(--c);clip-path:polygon(50% 0,100% 50%,100% 100%,0 100%,0 50%);padding:34px 8px 6px;color:#fff;display:grid;justify-items:center}
+.roof .rad{font:700 40px/1.05 var(--han)}
+.roof .mean{font:700 13px/1.2 var(--body);letter-spacing:.02em;min-height:1.2em}
+.hide-meanings .roof .mean{visibility:hidden}
+.body{background:var(--house);border:2px solid var(--c);border-top:0;border-radius:0 0 10px 10px;min-height:78px;padding:8px 6px 22px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;justify-content:center;position:relative}
+.body .door{position:absolute;bottom:0;left:50%;width:22px;height:30px;transform:translateX(-50%);border:2px solid var(--c);border-bottom:0;border-radius:11px 11px 0 0;background:var(--cs);opacity:.55;pointer-events:none}
+.chip{position:relative;z-index:1;font:700 34px/1 var(--han);padding:6px 7px;border-radius:7px;background:var(--cs);border:1px solid var(--c)}
+.chip.pop{animation:pop .45s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.slots{position:absolute;z-index:1;right:7px;bottom:4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.house:hover .body,.house:focus-visible .body{background:var(--cs)}
+.house:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:10px}
+.house.wrong{animation:shake .4s}
+.house.wrong .body{background:var(--bad-soft);border-color:var(--bad)}
+.house.glow .roof{animation:glow 1s ease-in-out infinite alternate}
+.house.glow .body{box-shadow:0 0 0 4px var(--glow)}
+@keyframes glow{to{filter:brightness(1.25) drop-shadow(0 0 6px var(--glow))}}
+.house.full .slots{color:var(--ok);font-weight:800}
+.house.full .slots::before{content:"★ "}
+.house.full .body{border-style:solid;background:var(--cs)}
+.flyer{position:fixed;z-index:20;pointer-events:none;font:700 78px/1 var(--han);color:var(--ink);transition:transform .55s cubic-bezier(.5,0,.3,1),opacity .55s}
+
+/* Finish panel */
+.done{border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:clamp(18px,3vw,28px);display:grid;gap:12px;margin:8px 0 18px;box-shadow:0 6px 0 var(--ink)}
+.done h2{font:800 clamp(26px,4vw,36px)/1.1 var(--display)}
+.done .stats{font-size:18px}
+.done .missed{font:700 28px/1.4 var(--han);letter-spacing:.12em}
+.big{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 18px;font-weight:800}
+.big.alt{background:var(--house);color:var(--ink)}
+.legend{margin-top:26px;color:var(--muted);font-size:14px;max-width:70ch}
+
+@media (max-width:560px){
+  .map{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .chip{font-size:28px;padding:5px 6px}
+  .cardstack{width:92px;height:104px}
+  .card .ch,.flyer{font-size:60px}
+  .roof .rad{font-size:34px}
+  .msg{font-size:18px}
+  .cardinfo{font-size:20px}
+  .timer{font-size:32px}
+  .qopt .r{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1><span class="han">部首地图</span>Radical Map</h1><span class="sub">Chinese 3 · Lessons 18–20 · 40 radicals · 71 characters</span></div>
+    <p class="howto">A character card appears at the top with its pinyin and meaning. Find its radical and <b>tap the house it lives in</b>. Every correct card moves in, and your map fills up. Wrong tap? You get a hint about where the radical is, then what it means.</p>
+    <div class="hoods" id="hoods" role="group" aria-label="Choose a neighborhood"></div>
+    <div class="tools">
+      <label class="toggle"><input type="checkbox" id="hideMean"> Challenge: hide the radical meanings</label>
+      <button type="button" class="linkbtn" id="resetBtn">Start this map over</button>
+    </div>
+  </header>
+
+  <section class="play" id="play" aria-label="Current card">
+    <div class="play-in">
+      <div class="cardstack"><div class="card" id="card"><span class="ch" id="cardCh" lang="zh">游</span></div></div>
+      <div class="status">
+        <div class="meter"><span id="count">0 / 0 moved in</span><span class="bar" aria-hidden="true"><i id="barFill"></i></span><span class="streak" id="streak">Streak 0</span></div>
+        <p class="cardinfo" id="info" aria-live="polite"></p>
+        <p class="msg info" id="msg" aria-live="polite"></p>
+        <div class="actions"><button type="button" class="sm" id="skipBtn">Skip for now</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="done" id="done" hidden aria-live="polite"></section>
+  <section class="map" id="map" aria-label="Radical houses"></section>
+
+  <section class="quiz" id="quiz" aria-label="Radical Challenge">
+    <h2><span class="han">部首挑战</span>Radical Challenge</h2>
+    <p>See a character, pick its radical, as fast as you can. Each round has <b id="qN">15</b> characters. Every wrong answer adds <b>5 seconds</b>. Beat your best time and climb the leaderboard!</p>
+    <p class="qlock" id="qLock"></p>
+    <div class="qrow" id="qStart"><input id="qName" type="text" maxlength="24" autocomplete="off" placeholder="Your name for the leaderboard" aria-label="Your name for the leaderboard"><button type="button" class="big" id="qGo">Start the challenge</button></div>
+    <div id="qPlay" hidden>
+      <div class="qtop"><span class="timer" id="qTime">0.0 s</span><span id="qCount">1 / 15</span><span id="qWrong">0 wrong</span></div>
+      <div class="qch" id="qCh" lang="zh"></div>
+      <div class="qopts" id="qOpts"></div>
+      <p class="qfb" id="qFb" aria-live="polite"></p>
+    </div>
+    <div id="qDone" hidden aria-live="polite"></div>
+    <div class="board" id="board"><h3 id="bTitle">Leaderboard</h3><ol id="bList"></ol><p class="note" id="bNote"></p><button type="button" class="linkbtn" id="bClear" hidden>Clear the class leaderboard</button></div>
+  </section>
+
+</div>
+
+<script>
+/* [char, pinyin, meaning, word, where the radical is] */
+var HOODS=[
+ {n:1,name:"Neighborhood 1",zh:"一区"},{n:2,name:"Neighborhood 2",zh:"二区"},{n:3,name:"Neighborhood 3",zh:"三区"},{n:0,name:"Whole map",zh:"全图"}];
+var R=[
+ {r:"月",m:"Body",h:1,c:[["胖","pàng","fat","怕胖","left"],["脚","jiǎo","foot","用脚踢","left"],["胜","shèng","scenic spot; to win","名胜古迹","left"]]},
+ {r:"忄",m:"Heart (left)",h:1,c:[["怕","pà","to be afraid of","怕胖","left"]]},
+ {r:"心",m:"Heart (bottom)",h:1,c:[["愿","yuàn","to be willing","愿意","bottom"]]},
+ {r:"⺮",m:"Bamboo",h:1,c:[["简","jiǎn","simple","简单","top"],["篮","lán","basket","打篮球","top"],["算","suàn","to plan; to calculate","打算","top"],["签","qiān","to sign","签证","top"]]},
+ {r:"八",m:"Eight, separate",h:1,c:[["单","dān","single; one","单程","top8"]]},
+ {r:"足",m:"Foot",h:1,c:[["跑","pǎo","to run","跑步","foot"],["踢","tī","to kick","踢足球","foot"]]},
+ {r:"又",m:"Again, hand",h:1,c:[["难","nán","difficult","难受","left"],["受","shòu","to bear; to suffer","难受","bottom"],["叔","shū","uncle","叔叔","right"],["欢","huān","happy","欢迎","left"]]},
+ {r:"氵",m:"Water",h:1,c:[["游","yóu","to swim","游泳","left"],["泳","yǒng","swimming","游泳","left"],["淹","yān","to drown","淹死","left"],["治","zhì","to govern","政治","left"]]},
+ {r:"卩",m:"Seal",h:1,c:[["危","wēi","danger","危险","bottom"]]},
+ {r:"阝",m:"Place",h:1,c:[["险","xiǎn","danger; risk","危险","left"],["际","jì","border","国际","left"],["阿","ā","(prefix)","阿姨","left"]]},
+ {r:"歹",m:"Bad, death",h:1,c:[["死","sǐ","to die","淹死","left"]]},
+ {r:"扌",m:"Hand, action",h:3,c:[["提","tí","to lift; to raise","提高","left"],["抱","bào","to hold in arms","用手抱","left"],["担","dān","to carry; to bear","担心","left"],["护","hù","to protect","护照","left"],["折","zhé","discount","打折","left"],["托","tuō","to entrust; to check (luggage)","托运","left"]]},
+ {r:"宀",m:"Roof (building)",h:2,c:[["实","shí","real; solid","实习","top"],["赛","sài","competition","比赛","top"]]},
+ {r:"讠",m:"Speech",h:2,c:[["该","gāi","should","应该","left"],["计","jì","to plan; to count","计划","left"],["证","zhèng","certificate","签证","left"]]},
+ {r:"厂",m:"Cliff, wide",h:2,c:[["压","yā","to press","被压坏了","cover"]]},
+ {r:"衤",m:"Clothes",h:2,c:[["被","bèi","(passive marker); quilt","被压坏了","left"],["初","chū","beginning","十二月初","left"]]},
+ {r:"木",m:"Wood",h:2,c:[["棒","bàng","great; stick","你真棒","left"]]},
+ {r:"辶",m:"Walking",h:2,c:[["运","yùn","to move; to transport","运动","wrap"],["迹","jì","trace; remains","名胜古迹","wrap"],["返","fǎn","to return","往返","wrap"],["迎","yíng","to welcome","欢迎","wrap"],["道","dào","road; way","走道","wrap"]]},
+ {r:"力",m:"Power, strength",h:2,c:[["动","dòng","to move","运动","right"]]},
+ {r:"攵",m:"Hand (tapping)",h:2,c:[["放","fàng","to put; to let go","放假","right"],["政","zhèng","politics","政治","right"]]},
+ {r:"亻",m:"Person",h:2,c:[["假","jià","vacation","暑假","left"]]},
+ {r:"刂",m:"Knife",h:2,c:[["划","huà","to plan; to mark","计划","right"]]},
+ {r:"日",m:"Sun",h:2,c:[["暑","shǔ","summer heat","暑假","top"]]},
+ {r:"口",m:"Mouth",h:2,c:[["古","gǔ","ancient","名胜古迹","bottom"],["哭","kū","to cry","别哭了","top"]]},
+ {r:"寸",m:"Inch",h:2,c:[["导","dǎo","to guide","导游","bottom"]]},
+ {r:"禾",m:"Grain",h:2,c:[["程","chéng","journey; trip","单程","left"]]},
+ {r:"彳",m:"Step",h:3,c:[["往","wǎng","toward","往返","left"]]},
+ {r:"舟",m:"Boat",h:3,c:[["航","háng","to sail; to fly","航空公司","left"]]},
+ {r:"穴",m:"Cave, hole",h:3,c:[["空","kōng","sky; air","航空","top"],["窗","chuāng","window","靠窗户","top"]]},
+ {r:"车",m:"Vehicle",h:3,c:[["转","zhuǎn","to turn; to transfer","转机","left"]]},
+ {r:"非",m:"Not, wrong",h:3,c:[["靠","kào","to lean on; next to","靠窗户","bottom"]]},
+ {r:"走",m:"Walking",h:3,c:[["超","chāo","to exceed","超重","wrap"]]},
+ {r:"癶",m:"Climb (feet apart)",h:3,c:[["登","dēng","to board; to climb","登机牌","top"]]},
+ {r:"片",m:"Slice",h:3,c:[["牌","pái","card; tag","登机牌","left"]]},
+ {r:"页",m:"Page, head",h:3,c:[["顾","gù","to look after","照顾","right"]]},
+ {r:"女",m:"Female",h:3,c:[["姨","yí","aunt","阿姨","left"],["奶","nǎi","grandma; milk","奶奶","left"]]},
+ {r:"父",m:"Father",h:3,c:[["爷","yé","grandpa","爷爷","top"]]},
+ {r:"火",m:"Fire",h:3,c:[["烤","kǎo","to roast","烤鸭","left"]]},
+ {r:"鸟",m:"Bird",h:3,c:[["鸭","yā","duck","烤鸭","right"]]},
+ {r:"疒",m:"Sickness",h:3,c:[["瘦","shòu","thin","你瘦了","cover"]]}
+];
+var WHERE={left:"on the <b>left side</b>",right:"on the <b>right side</b>",top:"on the <b>top</b>",bottom:"at the <b>bottom</b>",
+  wrap:"wrapped around the <b>bottom and left</b>",cover:"covering the <b>top and left</b>",foot:"on the <b>left side</b> (written as ⻊)",top8:"on the <b>top</b> (written as 丷, two little dots)"};
+var TWINS=[["心","忄","both mean heart"],["辶","走","both mean walking"],["扌","攵","are both a hand"],["扌","又","are both a hand"],["攵","又","are both a hand"],["厂","疒","look alike, but 疒 has two little dots on the left"],["宀","穴","look alike, but 穴 has 八 under the roof"],["月","日","look alike"]];
+
+var $=function(id){return document.getElementById(id);};
+var STORE="zhu-radical-map-l18-20-v1";
+var st={hood:1,hide:false,maps:{}};
+try{ var s=JSON.parse(localStorage.getItem(STORE)||"null"); if(s&&s.maps) st=s; }catch(e){}
+function save(){ try{ localStorage.setItem(STORE,JSON.stringify(st)); }catch(e){} }
+
+var CH={}; R.forEach(function(x,i){ x.i=i; x.c.forEach(function(c){ CH[c[0]]={c:c[0],py:c[1],en:c[2],word:c[3],pos:c[4],ri:i}; }); });
+function radsOf(h){ return R.filter(function(x){ return h===0||x.h===h; }); }
+function charsOf(h){ var a=[]; radsOf(h).forEach(function(x){ x.c.forEach(function(c){ a.push(c[0]); }); }); return a; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function mapState(h){ var k="h"+h; if(!st.maps[k]) st.maps[k]={placed:[],deck:shuffle(charsOf(h)),missed:[],streak:0,best:0,review:false}; return st.maps[k]; }
+
+var cur=null, wrongs=0;
+function hoodColor(h){ return h===2?"var(--d2)":h===3?"var(--d3)":"var(--d1)"; }
+
+function renderHoods(){
+  $("hoods").innerHTML=HOODS.map(function(H){ var ms=mapState(H.n), tot=charsOf(H.n).length;
+    return '<button type="button" class="hood-btn" data-h="'+H.n+'" aria-pressed="'+(st.hood===H.n)+'" style="--c:'+(H.n?hoodColor(H.n):"conic-gradient(var(--d1) 0 33%,var(--d2) 0 66%,var(--d3) 0)")+'"><span class="dot"></span>'+H.name+' <span class="han">'+H.zh+'</span><span class="cnt">'+ms.placed.length+'/'+tot+'</span></button>'; }).join("");
+}
+$("hoods").addEventListener("click",function(e){ var b=e.target.closest(".hood-btn"); if(!b) return; st.hood=+b.dataset.h; save(); renderAll(); });
+
+function renderMap(){
+  var ms=mapState(st.hood), placed={}; ms.placed.forEach(function(c){ placed[c]=1; });
+  $("map").innerHTML=radsOf(st.hood).map(function(x){
+    var have=x.c.filter(function(c){ return placed[c[0]]; });
+    return '<button type="button" class="house'+(have.length===x.c.length?" full":"")+'" id="house-'+x.i+'" data-i="'+x.i+'" data-hood="'+x.h+'" aria-label="Radical '+x.r+', '+x.m+'">'+
+      '<span class="roof"><span class="rad han">'+x.r+'</span><span class="mean">'+x.m+'</span></span>'+
+      '<span class="body"><span class="door"></span>'+have.map(function(c){ return '<span class="chip" title="'+c[1]+' · '+c[2]+'">'+c[0]+'</span>'; }).join("")+
+      '<span class="slots">'+have.length+' / '+x.c.length+'</span></span></button>'; }).join("");
+}
+$("map").addEventListener("click",function(e){ var h=e.target.closest(".house"); if(!h||!cur) return; choose(+h.dataset.i,h); });
+
+function setMsg(cls,html){ var m=$("msg"); m.className="msg "+cls; m.innerHTML=html; }
+function updateMeter(){
+  var ms=mapState(st.hood), tot=charsOf(st.hood).length;
+  $("count").textContent=ms.placed.length+" / "+tot+" moved in";
+  $("barFill").style.width=(tot?ms.placed.length/tot*100:0)+"%";
+  var sk=$("streak"); sk.textContent="Streak "+ms.streak+(ms.best>2?" · best "+ms.best:""); sk.classList.toggle("hot",ms.streak>=5);
+  document.documentElement.style.setProperty("--dc",st.hood?hoodColor(st.hood):"var(--d2)");
+}
+function nextCard(){
+  var ms=mapState(st.hood); wrongs=0; clearGlow();
+  cur=ms.deck.length?ms.deck[0]:null;
+  if(!cur){ finish(); return; }
+  $("play").hidden=false; $("done").hidden=true;
+  $("cardCh").textContent=cur;
+  var ci=CH[cur]; $("info").innerHTML='<span class="iw">'+cur+'</span> <span class="ipy">'+ci.py+'</span> · <span class="ien">'+ci.en+'</span> · <span class="iw">'+ci.word+'</span>';
+  setMsg("info","");
+}
+function clearGlow(){ document.querySelectorAll(".house.glow").forEach(function(h){ h.classList.remove("glow"); }); }
+
+function choose(i,houseEl){
+  var info=CH[cur], ms=mapState(st.hood);
+  if(i===info.ri){
+    if(wrongs===0){ ms.streak++; ms.best=Math.max(ms.best,ms.streak); } else { ms.streak=0; if(ms.missed.indexOf(cur)<0) ms.missed.push(cur); }
+    ms.deck.shift(); ms.placed.push(cur); save();
+    var placedChar=cur, x=R[i];
+    fly(houseEl,function(){
+      renderMap(); var chips=$("house-"+i).querySelectorAll(".chip"); var last=chips[chips.length-1]; if(last) last.classList.add("pop");
+      renderHoods(); updateMeter();
+    });
+    var praise=wrongs?"Got it.":["Nice!","Yes!","Correct!","Great eye!","Exactly!"][Math.floor(Math.random()*5)];
+    if(wrongs===0 && ms.streak>0 && ms.streak%5===0) praise="Streak of "+ms.streak+"!";
+    setMsg("info","");
+    cur=null; setTimeout(nextCard, matchMedia("(prefers-reduced-motion:reduce)").matches?50:520);
+    return;
+  }
+  wrongs++; ms.streak=0; save(); updateMeter();
+  houseEl.classList.remove("wrong"); void houseEl.offsetWidth; houseEl.classList.add("wrong");
+  var card=$("card"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+  setTimeout(function(){ houseEl.classList.remove("wrong"); },600);
+  var picked=R[i].r, right=R[info.ri], twin=TWINS.find(function(t){ return (t[0]===picked&&t[1]===right.r)||(t[1]===picked&&t[0]===right.r); });
+  var lead=twin?"<b>So close!</b> "+twin[0]+" and "+twin[1]+" "+twin[2]+", but <span class=\"w\">"+cur+"</span> uses the other one. ":"<b>Not "+picked+".</b> ";
+  if(wrongs===1) setMsg("bad",lead+"Hint: the radical of <span class=\"w\">"+cur+"</span> is "+WHERE[info.pos]+".");
+  else if(wrongs===2) setMsg("bad",lead+"Hint: it is "+WHERE[info.pos]+", and it means <b>“"+right.m.toLowerCase()+"”</b>.");
+  else { setMsg("bad",lead+"The glowing house is the one. Tap it to move <span class=\"w\">"+cur+"</span> in."); clearGlow(); var g=$("house-"+info.ri); g.classList.add("glow"); g.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+function fly(houseEl,done){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){ done(); return; }
+  var from=$("cardCh").getBoundingClientRect(), body=houseEl.querySelector(".body").getBoundingClientRect();
+  var f=document.createElement("span"); f.className="flyer"; f.textContent=cur; f.style.left=from.left+"px"; f.style.top=from.top+"px";
+  document.body.appendChild(f);
+  var dx=body.left+body.width/2-(from.left+from.width/2), dy=body.top+body.height/2-(from.top+from.height/2);
+  requestAnimationFrame(function(){ f.style.transform="translate("+dx+"px,"+dy+"px) scale(.3)"; f.style.opacity=".4"; });
+  setTimeout(function(){ f.remove(); done(); },540);
+}
+$("skipBtn").addEventListener("click",function(){ if(!cur) return; var ms=mapState(st.hood); ms.deck.push(ms.deck.shift()); ms.streak=0; save(); updateMeter(); setMsg("info","Skipped. <span class=\"w\">"+cur+"</span> will come back later."); nextCard(); });
+
+function finish(){
+  var ms=mapState(st.hood), tot=charsOf(st.hood).length, first=tot-ms.missed.length, H=HOODS.find(function(h){ return h.n===st.hood; });
+  $("play").hidden=true; $("info").innerHTML=""; var d=$("done"); d.hidden=false;
+  var wasOpen=!!st.unlocked; checkUnlock(); var newly=!wasOpen&&st.unlocked;
+  var nextH=st.hood&&st.hood<3?st.hood+1:(st.hood===3?0:null);
+  d.innerHTML='<h2>'+(ms.review?"Review finished!":H.name+" is complete!")+'</h2>'+
+    '<p class="stats">'+(ms.review?"You moved your tricky characters back in. ":"All "+tot+" characters moved in. ")+'<b>'+(ms.review?"":first+" of "+tot+" on the first try.")+'</b> Best streak: '+ms.best+'.</p>'+
+    (ms.missed.length?'<p>These needed a hint. Practice them again:</p><p class="missed">'+ms.missed.join(" ")+'</p>':'<p>No hints needed. Excellent!</p>')+
+    '<div class="actions">'+(ms.missed.length?'<button type="button" class="big" id="reviewBtn">Practice these '+ms.missed.length+' again</button>':'')+
+    (nextH!==null?'<button type="button" class="big'+(ms.missed.length?' alt':'')+'" id="nextBtn">Go to '+HOODS.find(function(h){return h.n===nextH;}).name+'</button>':'')+
+    '<button type="button" class="big alt" id="againBtn">Play this map again</button></div>'+
+    (newly?'<p><b>You placed every character! The Radical Challenge is now unlocked.</b></p><div class="actions"><button type="button" class="big" id="toQuiz">Go to the Radical Challenge</button></div>':'');
+  if($("toQuiz")) $("toQuiz").onclick=function(){ $("quiz").scrollIntoView({behavior:"smooth",block:"start"}); };
+  if($("reviewBtn")) $("reviewBtn").onclick=function(){ var m=ms.missed.slice(); ms.placed=ms.placed.filter(function(c){ return m.indexOf(c)<0; }); ms.deck=shuffle(m); ms.missed=[]; ms.review=true; ms.streak=0; save(); renderAll(); };
+  if($("nextBtn")) $("nextBtn").onclick=function(){ st.hood=nextH; save(); renderAll(); window.scrollTo({top:0,behavior:"smooth"}); };
+  $("againBtn").onclick=function(){ restart(); };
+}
+function restart(){ delete st.maps["h"+st.hood]; save(); setMsg("info",""); renderAll(); }
+(function(){ var b=$("resetBtn"), t=null, lbl=b.textContent;
+  b.addEventListener("click",function(){ if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent="Tap again to empty this map"; t=setTimeout(function(){ b.classList.remove("armed"); b.textContent=lbl; },4000); return; }
+    clearTimeout(t); b.classList.remove("armed"); b.textContent=lbl; restart(); }); })();
+$("hideMean").addEventListener("change",function(){ st.hide=this.checked; save(); document.body.classList.toggle("hide-meanings",st.hide); });
+
+
+/* ---------- Radical Challenge + leaderboard ---------- */
+var QN=Math.min(15,Object.keys(CH).length), PEN=5000, Q=null, qTimer=null, qOwner=false, qDb=null, qUid=null, qRows=null, qBoardLive=false;
+$("qN").textContent=QN;
+function fullHood(h){ var m=st.maps["h"+h]; return !!m && m.placed.length>=charsOf(h).length && !m.review; }
+function checkUnlock(){ if(!st.unlocked && (fullHood(0) || (fullHood(1)&&fullHood(2)&&fullHood(3)))){ st.unlocked=true; save(); } renderQuizGate(); }
+function placedTotal(){ var p={}; [0,1,2,3].forEach(function(h){ var m=st.maps["h"+h]; if(m) m.placed.forEach(function(c){ p[c]=1; }); }); return Object.keys(p).length; }
+function renderQuizGate(){
+  var open=!!st.unlocked||qOwner, playing=!!Q;
+  $("qLock").hidden=open; $("qStart").hidden=!open||playing||!$("qDone").hidden;
+  if(!open) $("qLock").innerHTML='Locked: place every character in its house first (all three neighborhoods, or the Whole map). '+placedTotal()+' / '+Object.keys(CH).length+' characters placed so far.';
+}
+function fmt(ms){ return (ms/1000).toFixed(1)+" s"; }
+function qElapsed(){ return performance.now()-Q.t0+Q.pen; }
+function options(ri){
+  var right=R[ri], pool=[];
+  TWINS.forEach(function(t){ var o=t[0]===right.r?t[1]:(t[1]===right.r?t[0]:null); if(o){ var k=R.findIndex(function(x){ return x.r===o; }); if(k>=0&&pool.indexOf(k)<0) pool.push(k); } });
+  pool=shuffle(pool).slice(0,1);
+  shuffle(R.map(function(_,i){ return i; })).forEach(function(i){ if(i!==ri && pool.indexOf(i)<0 && pool.length<3 && R[i].r!==right.r) pool.push(i); });
+  return shuffle(pool.concat([ri]));
+}
+function qShow(){
+  var c=Q.list[Q.i], ri=CH[c].ri;
+  $("qCh").textContent=c; $("qCount").textContent=(Q.i+1)+" / "+Q.list.length; $("qWrong").textContent=Q.wrong+" wrong"; $("qFb").textContent=""; $("qFb").className="qfb";
+  $("qOpts").innerHTML=options(ri).map(function(i){ return '<button type="button" class="qopt" data-i="'+i+'"><span class="r han">'+R[i].r+'</span><span class="m">'+R[i].m+'</span></button>'; }).join("");
+  Q.busy=false;
+}
+$("qOpts").addEventListener("click",function(e){ var b=e.target.closest(".qopt"); if(!b||!Q||Q.busy) return; Q.busy=true;
+  var c=Q.list[Q.i], ri=CH[c].ri, pick=+b.dataset.i, fb=$("qFb");
+  var rb=$("qOpts").querySelector('[data-i="'+ri+'"]'); rb.classList.add("right");
+  if(pick===ri){ fb.className="qfb ok"; fb.textContent="✓ "+c+" "+CH[c].py; }
+  else { b.classList.add("wrongpick"); Q.wrong++; Q.pen+=PEN; Q.miss.push(c); fb.className="qfb bad"; fb.textContent="+5 s · "+c+" → "+R[ri].r+" ("+R[ri].m.toLowerCase()+")"; }
+  $("qWrong").textContent=Q.wrong+" wrong";
+  setTimeout(function(){ Q.i++; if(Q.i>=Q.list.length) qFinish(); else qShow(); }, pick===ri?380:1300);
+});
+function qStart(){
+  var nm=$("qName").value.trim(); if(!nm){ $("qName").focus(); $("qName").placeholder="Type your name first"; return; }
+  st.qname=nm; save();
+  Q={list:shuffle(Object.keys(CH)).slice(0,QN), i:0, wrong:0, pen:0, miss:[], t0:performance.now(), busy:false};
+  $("qDone").hidden=true; $("qPlay").hidden=false; renderQuizGate(); qShow();
+  clearInterval(qTimer); qTimer=setInterval(function(){ if(Q) $("qTime").textContent=fmt(qElapsed()); },100);
+  $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("qGo").addEventListener("click",qStart);
+$("qName").addEventListener("keydown",function(e){ if(e.key==="Enter") qStart(); });
+function qFinish(){
+  clearInterval(qTimer); var total=Math.round(qElapsed()), run={name:st.qname, time:total, wrong:Q.wrong, at:Date.now()}, miss=Q.miss; Q=null;
+  $("qTime").textContent=fmt(total); $("qPlay").hidden=true;
+  var pb=!st.qbest||total<st.qbest; if(pb){ st.qbest=total; }
+  st.qlocal=(st.qlocal||[]).filter(function(r){ return r.name!==run.name || r.time<=run.time; });
+  if(!st.qlocal.some(function(r){ return r.name===run.name; })) st.qlocal.push(run);
+  st.qlocal.sort(function(a,b){ return a.time-b.time; }); st.qlocal=st.qlocal.slice(0,10); save();
+  var d=$("qDone"); d.hidden=false;
+  d.innerHTML='<p class="qres">Your time: <b>'+fmt(total)+'</b> ('+run.wrong+' wrong'+(run.wrong?', +'+(run.wrong*5)+' s':'')+')'+(pb?' · <b style="font-size:20px">New personal best!</b>':' · Your best: '+fmt(st.qbest))+'</p>'+
+    (miss.length?'<p>Review: <span class="han" style="font-size:22px;font-weight:700">'+miss.map(function(c){ return c+'→'+R[CH[c].ri].r; }).join('　')+'</span></p>':'<p>Perfect round, no mistakes!</p>')+
+    '<div class="actions"><button type="button" class="big" id="qAgain">Play again</button></div>';
+  $("qAgain").onclick=qStart; renderQuizGate(); postScore(run); renderBoard();
+}
+function postScore(run){
+  if(!qDb||!qUid){ return; }
+  var ref=qDb.doc("scores/"+qUid);
+  ref.get().then(function(snap){ var old=snap.exists?snap.data():null;
+    if(old && typeof old.time==="number" && old.time<=run.time && old.name===run.name) return;
+    var best=(old && typeof old.time==="number" && old.time<=run.time)?{name:run.name,time:old.time,wrong:old.wrong||0,at:old.at||run.at}:run;
+    return ref.set(best);
+  }).catch(function(){ $("bNote").textContent="Your time is saved on this device, but it couldn’t be posted to the class leaderboard."; });
+}
+function renderBoard(){
+  var live=qBoardLive&&qRows, rows=live?qRows:(st.qlocal||[]);
+  $("bTitle").textContent=live?"Class leaderboard · top 10":"Leaderboard on this device";
+  $("bList").innerHTML=rows.length?rows.map(function(r,i){ return '<li'+(r.me||(!live&&r.name===st.qname)?' class="me"':'')+'><span class="rk">'+(i+1)+'</span><span class="nm"></span><span class="tm">'+fmt(r.time)+'</span><span class="wr">'+(r.wrong||0)+' wrong</span></li>'; }).join(""):'<li class="empty" style="display:block">No times yet. Be the first!</li>';
+  var nms=$("bList").querySelectorAll(".nm"); rows.forEach(function(r,i){ if(nms[i]) nms[i].textContent=String(r.name||"Student").slice(0,24); });
+}
+$("qName").value=st.qname||"";
+(function(){ var b=$("bClear"), t=null, lbl=b.textContent;
+  b.addEventListener("click",function(){ if(!qDb) return;
+    if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent="Tap again to erase every time"; t=setTimeout(function(){ b.classList.remove("armed"); b.textContent=lbl; },4000); return; }
+    clearTimeout(t); b.classList.remove("armed"); b.textContent=lbl;
+    qDb.collection("scores").limit(1000).get().then(function(snap){ return snap.docs.reduce(function(p,d){ return p.then(function(){ return qDb.doc("scores/"+d.id).delete(); }); },Promise.resolve()); })
+      .then(function(){ $("bNote").textContent="Leaderboard cleared."; }).catch(function(){ $("bNote").textContent="Couldn’t clear the leaderboard. Try again."; });
+  }); })();
+(async function(){
+  if(!(window.claude&&window.claude.use)){ $("bNote").textContent="Times are saved on this device."; return; }
+  try{
+    var user=await window.claude.use("user");
+    if(user){ qOwner=!!(await user.isOwner()); qUid=await user.id(); }
+    if(qOwner){ $("bClear").hidden=false; renderQuizGate(); }
+    qDb=await window.claude.use("db");
+    if(!qDb){ $("bNote").textContent="Times are saved on this device."; return; }
+    var to=setTimeout(function(){ if(!qBoardLive) $("bNote").textContent="The class leaderboard can’t be reached right now. Showing this device’s times."; },10000);
+    qDb.collection("scores").orderBy("time").limit(10).onSnapshot(function(snap){
+      if(!snap.metadata.fromCache){ clearTimeout(to); $("bNote").textContent=qOwner?"You are the teacher: you can try the challenge any time and clear the board.":""; }
+      qRows=snap.docs.filter(function(d){ var x=d.data(); return x && typeof x.time==="number"; }).map(function(d){ var x=d.data(); return {name:x.name,time:x.time,wrong:x.wrong,me:d.id===qUid}; });
+      qBoardLive=true; renderBoard();
+    },function(){ clearTimeout(to); qBoardLive=false; $("bNote").textContent="The class leaderboard isn’t available. Showing this device’s times."; renderBoard(); });
+  }catch(e){ $("bNote").textContent="Times are saved on this device."; }
+})();
+
+function renderAll(){ $("hideMean").checked=!!st.hide; document.body.classList.toggle("hide-meanings",!!st.hide); renderHoods(); renderMap(); updateMeter(); setMsg("info",""); nextCard(); checkUnlock(); renderBoard(); }
+renderAll();
+</script>
+</body></html>

@@ -9,7 +9,7 @@
   --paper:#eef2ec; --street:#d5ddd2; --ink:#1d2b2a; --muted:#5a6b66; --house:#ffffff; --line:#c3cdc0;
   --d1:#e0634a; --d1-soft:#fbe3dc; --d2:#2f7fb8; --d2-soft:#dcebf6; --d3:#c08a12; --d3-soft:#f8ecc9;
   --ok:#1f8a55; --ok-soft:#dcf2e4; --bad:#c0392b; --bad-soft:#fbe1dd; --glow:#ffd84d; --focus:#2676ad;
-  --card:#fffdf6; --card-edge:#1d2b2a; --dc:var(--d1); --dc-soft:var(--d1-soft);
+  --card:#fffdf6; --card-edge:#1d2b2a; --py:#1f5fbf; --def:#b0561a; --dc:var(--d1); --dc-soft:var(--d1-soft);
   --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
   --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --han:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
@@ -18,12 +18,12 @@
   --paper:#141b1a; --street:#1f2a28; --ink:#e7efeb; --muted:#9db0aa; --house:#1b2422; --line:#33433f;
   --d1:#ff8a70; --d1-soft:#3c221c; --d2:#6ab4ea; --d2-soft:#18303f; --d3:#f0bb45; --d3-soft:#3a2f12;
   --ok:#5fd394; --ok-soft:#173726; --bad:#ff8a7c; --bad-soft:#3e1d19; --glow:#ffd84d; --focus:#7cb9e8;
-  --card:#202a28; --card-edge:#e7efeb; color-scheme:dark}}
+  --card:#202a28; --card-edge:#e7efeb; --py:#8ab8ff; --def:#f4a261; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#141b1a; --street:#1f2a28; --ink:#e7efeb; --muted:#9db0aa; --house:#1b2422; --line:#33433f;
   --d1:#ff8a70; --d1-soft:#3c221c; --d2:#6ab4ea; --d2-soft:#18303f; --d3:#f0bb45; --d3-soft:#3a2f12;
   --ok:#5fd394; --ok-soft:#173726; --bad:#ff8a7c; --bad-soft:#3e1d19; --glow:#ffd84d; --focus:#7cb9e8;
-  --card:#202a28; --card-edge:#e7efeb; color-scheme:dark}
+  --card:#202a28; --card-edge:#e7efeb; --py:#8ab8ff; --def:#f4a261; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--body);
@@ -78,6 +78,40 @@ h1 .han{font-weight:700;letter-spacing:0;margin-right:.15em}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .sm{border:2px solid var(--line);background:var(--house);border-radius:10px;padding:4px 12px;font-size:14px;font-weight:700}
 
+.cardinfo{font-size:26px;line-height:1.35;margin:0}
+.cardinfo .iw{font:700 1.1em/1.2 var(--han);color:var(--ink)}
+.cardinfo .ipy{color:var(--py);font-weight:800}
+.cardinfo .ien{color:var(--def);font-weight:700}
+.msg{min-height:1.6em}
+/* Radical Challenge */
+.quiz{margin-top:30px;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:clamp(16px,3vw,28px);display:grid;gap:14px;box-shadow:0 6px 0 var(--ink)}
+.quiz h2{font:800 clamp(24px,4vw,34px)/1.15 var(--display);text-wrap:balance}
+.quiz h2 .han{margin-right:.2em}
+.qlock{color:var(--muted);font-weight:700}
+.qrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qrow input{border:2px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;background:var(--house);color:var(--ink);min-width:0;flex:1 1 220px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.timer{font:800 40px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.qch{font:700 clamp(84px,18vw,136px)/1.1 var(--han);text-align:center}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qopt{border:3px solid var(--line);background:var(--house);color:var(--ink);border-radius:14px;padding:10px 6px;display:grid;justify-items:center;gap:2px}
+.qopt:hover{border-color:var(--ink)}
+.qopt .r{font:700 42px/1.1 var(--han)} .qopt .m{font-size:14px;font-weight:700;color:var(--muted)}
+.hide-meanings .qopt .m{visibility:hidden}
+.qopt.right{border-color:var(--ok);background:var(--ok-soft)} .qopt.wrongpick{border-color:var(--bad);background:var(--bad-soft)}
+.qfb{min-height:1.5em;font-weight:800;font-size:19px}
+.qfb.ok{color:var(--ok)} .qfb.bad{color:var(--bad)}
+.qres{font-size:20px} .qres b{font:800 30px var(--display)}
+.board{display:grid;gap:8px;border-top:2px dashed var(--line);padding-top:14px}
+.board h3{margin:0;font:800 21px var(--display)}
+.board ol{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.board li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--house);border:2px solid var(--line);border-radius:10px;padding:7px 12px;font-variant-numeric:tabular-nums}
+.board li.me{border-color:var(--ink)}
+.board li:nth-child(1) .rk{color:#c9a000} .board li:nth-child(2) .rk{color:#8a99a6} .board li:nth-child(3) .rk{color:#b06a2a}
+.board .rk{font:800 18px var(--display)} .board .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700} .board .tm{font-weight:800} .board .wr{color:var(--muted);font-size:14px}
+.board .note{font-size:14px;color:var(--muted);margin:0}
+.board .empty{color:var(--muted);font-style:italic}
+
 /* Map */
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 14px;padding-top:8px}
 .house{--c:var(--d1);--cs:var(--d1-soft);position:relative;border:0;padding:0;background:none;text-align:center;display:grid;grid-template-rows:auto 1fr;color:var(--ink)}
@@ -120,6 +154,9 @@ h1 .han{font-weight:700;letter-spacing:0;margin-right:.15em}
   .card .ch,.flyer{font-size:60px}
   .roof .rad{font-size:34px}
   .msg{font-size:18px}
+  .cardinfo{font-size:20px}
+  .timer{font-size:32px}
+  .qopt .r{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -127,7 +164,7 @@ h1 .han{font-weight:700;letter-spacing:0;margin-right:.15em}
 <div class="wrap">
   <header class="top">
     <div class="brand"><h1><span class="han">部首地图</span>Radical Map</h1><span class="sub">Chinese 3 · Lessons 15–17 · 27 radicals · 49 characters</span></div>
-    <p class="howto">A character card appears at the top. Find its radical and <b>tap the house it lives in</b>. Every correct card moves in, and your map fills up. Wrong tap? You get a hint about where the radical is, then what it means.</p>
+    <p class="howto">A character card appears at the top with its pinyin and meaning. Find its radical and <b>tap the house it lives in</b>. Every correct card moves in, and your map fills up. Wrong tap? You get a hint about where the radical is, then what it means.</p>
     <div class="hoods" id="hoods" role="group" aria-label="Choose a neighborhood"></div>
     <div class="tools">
       <label class="toggle"><input type="checkbox" id="hideMean"> Challenge: hide the radical meanings</label>
@@ -140,7 +177,8 @@ h1 .han{font-weight:700;letter-spacing:0;margin-right:.15em}
       <div class="cardstack"><div class="card" id="card"><span class="ch" id="cardCh" lang="zh">病</span></div></div>
       <div class="status">
         <div class="meter"><span id="count">0 / 0 moved in</span><span class="bar" aria-hidden="true"><i id="barFill"></i></span><span class="streak" id="streak">Streak 0</span></div>
-        <p class="msg info" id="msg" aria-live="polite">Which house does this character live in?</p>
+        <p class="cardinfo" id="info" aria-live="polite"></p>
+        <p class="msg info" id="msg" aria-live="polite"></p>
         <div class="actions"><button type="button" class="sm" id="skipBtn">Skip for now</button></div>
       </div>
     </div>
@@ -148,6 +186,21 @@ h1 .han{font-weight:700;letter-spacing:0;margin-right:.15em}
 
   <section class="done" id="done" hidden aria-live="polite"></section>
   <section class="map" id="map" aria-label="Radical houses"></section>
+
+  <section class="quiz" id="quiz" aria-label="Radical Challenge">
+    <h2><span class="han">部首挑战</span>Radical Challenge</h2>
+    <p>See a character, pick its radical, as fast as you can. Each round has <b id="qN">15</b> characters. Every wrong answer adds <b>5 seconds</b>. Beat your best time and climb the leaderboard!</p>
+    <p class="qlock" id="qLock"></p>
+    <div class="qrow" id="qStart"><input id="qName" type="text" maxlength="24" autocomplete="off" placeholder="Your name for the leaderboard" aria-label="Your name for the leaderboard"><button type="button" class="big" id="qGo">Start the challenge</button></div>
+    <div id="qPlay" hidden>
+      <div class="qtop"><span class="timer" id="qTime">0.0 s</span><span id="qCount">1 / 15</span><span id="qWrong">0 wrong</span></div>
+      <div class="qch" id="qCh" lang="zh"></div>
+      <div class="qopts" id="qOpts"></div>
+      <p class="qfb" id="qFb" aria-live="polite"></p>
+    </div>
+    <div id="qDone" hidden aria-live="polite"></div>
+    <div class="board" id="board"><h3 id="bTitle">Leaderboard</h3><ol id="bList"></ol><p class="note" id="bNote"></p><button type="button" class="linkbtn" id="bClear" hidden>Clear the class leaderboard</button></div>
+  </section>
 
 </div>
 
@@ -234,7 +287,8 @@ function nextCard(){
   if(!cur){ finish(); return; }
   $("play").hidden=false; $("done").hidden=true;
   $("cardCh").textContent=cur;
-  if(!$("msg").classList.contains("ok")) setMsg("info","Which house does <span class=\"w\">"+cur+"</span> live in? Tap it on the map.");
+  var ci=CH[cur]; $("info").innerHTML='<span class="iw">'+cur+'</span> <span class="ipy">'+ci.py+'</span> · <span class="ien">'+ci.en+'</span> · <span class="iw">'+ci.word+'</span>';
+  setMsg("info","");
 }
 function clearGlow(){ document.querySelectorAll(".house.glow").forEach(function(h){ h.classList.remove("glow"); }); }
 
@@ -250,7 +304,7 @@ function choose(i,houseEl){
     });
     var praise=wrongs?"Got it.":["Nice!","Yes!","Correct!","Great eye!","Exactly!"][Math.floor(Math.random()*5)];
     if(wrongs===0 && ms.streak>0 && ms.streak%5===0) praise="Streak of "+ms.streak+"!";
-    setMsg("ok","<b>"+praise+"</b> <span class=\"w\">"+placedChar+"</span> <span class=\"py\">"+info.py+"</span> · "+info.en+" · <span class=\"w\">"+info.word+"</span>. Its radical "+x.r+" ("+x.m.toLowerCase()+") is "+WHERE[info.pos]+".");
+    setMsg("info","");
     cur=null; setTimeout(nextCard, matchMedia("(prefers-reduced-motion:reduce)").matches?50:520);
     return;
   }
@@ -277,14 +331,17 @@ $("skipBtn").addEventListener("click",function(){ if(!cur) return; var ms=mapSta
 
 function finish(){
   var ms=mapState(st.hood), tot=charsOf(st.hood).length, first=tot-ms.missed.length, H=HOODS.find(function(h){ return h.n===st.hood; });
-  $("play").hidden=true; var d=$("done"); d.hidden=false;
+  $("play").hidden=true; $("info").innerHTML=""; var d=$("done"); d.hidden=false;
+  var wasOpen=!!st.unlocked; checkUnlock(); var newly=!wasOpen&&st.unlocked;
   var nextH=st.hood&&st.hood<3?st.hood+1:(st.hood===3?0:null);
   d.innerHTML='<h2>'+(ms.review?"Review finished!":H.name+" is complete!")+'</h2>'+
     '<p class="stats">'+(ms.review?"You moved your tricky characters back in. ":"All "+tot+" characters moved in. ")+'<b>'+(ms.review?"":first+" of "+tot+" on the first try.")+'</b> Best streak: '+ms.best+'.</p>'+
     (ms.missed.length?'<p>These needed a hint. Practice them again:</p><p class="missed">'+ms.missed.join(" ")+'</p>':'<p>No hints needed. Excellent!</p>')+
     '<div class="actions">'+(ms.missed.length?'<button type="button" class="big" id="reviewBtn">Practice these '+ms.missed.length+' again</button>':'')+
     (nextH!==null?'<button type="button" class="big'+(ms.missed.length?' alt':'')+'" id="nextBtn">Go to '+HOODS.find(function(h){return h.n===nextH;}).name+'</button>':'')+
-    '<button type="button" class="big alt" id="againBtn">Play this map again</button></div>';
+    '<button type="button" class="big alt" id="againBtn">Play this map again</button></div>'+
+    (newly?'<p><b>You placed every character! The Radical Challenge is now unlocked.</b></p><div class="actions"><button type="button" class="big" id="toQuiz">Go to the Radical Challenge</button></div>':'');
+  if($("toQuiz")) $("toQuiz").onclick=function(){ $("quiz").scrollIntoView({behavior:"smooth",block:"start"}); };
   if($("reviewBtn")) $("reviewBtn").onclick=function(){ var m=ms.missed.slice(); ms.placed=ms.placed.filter(function(c){ return m.indexOf(c)<0; }); ms.deck=shuffle(m); ms.missed=[]; ms.review=true; ms.streak=0; save(); renderAll(); };
   if($("nextBtn")) $("nextBtn").onclick=function(){ st.hood=nextH; save(); renderAll(); window.scrollTo({top:0,behavior:"smooth"}); };
   $("againBtn").onclick=function(){ restart(); };
@@ -295,7 +352,105 @@ function restart(){ delete st.maps["h"+st.hood]; save(); setMsg("info",""); rend
     clearTimeout(t); b.classList.remove("armed"); b.textContent=lbl; restart(); }); })();
 $("hideMean").addEventListener("change",function(){ st.hide=this.checked; save(); document.body.classList.toggle("hide-meanings",st.hide); });
 
-function renderAll(){ $("hideMean").checked=!!st.hide; document.body.classList.toggle("hide-meanings",!!st.hide); renderHoods(); renderMap(); updateMeter(); setMsg("info",""); nextCard(); }
+
+/* ---------- Radical Challenge + leaderboard ---------- */
+var QN=Math.min(15,Object.keys(CH).length), PEN=5000, Q=null, qTimer=null, qOwner=false, qDb=null, qUid=null, qRows=null, qBoardLive=false;
+$("qN").textContent=QN;
+function fullHood(h){ var m=st.maps["h"+h]; return !!m && m.placed.length>=charsOf(h).length && !m.review; }
+function checkUnlock(){ if(!st.unlocked && (fullHood(0) || (fullHood(1)&&fullHood(2)&&fullHood(3)))){ st.unlocked=true; save(); } renderQuizGate(); }
+function placedTotal(){ var p={}; [0,1,2,3].forEach(function(h){ var m=st.maps["h"+h]; if(m) m.placed.forEach(function(c){ p[c]=1; }); }); return Object.keys(p).length; }
+function renderQuizGate(){
+  var open=!!st.unlocked||qOwner, playing=!!Q;
+  $("qLock").hidden=open; $("qStart").hidden=!open||playing||!$("qDone").hidden;
+  if(!open) $("qLock").innerHTML='Locked: place every character in its house first (all three neighborhoods, or the Whole map). '+placedTotal()+' / '+Object.keys(CH).length+' characters placed so far.';
+}
+function fmt(ms){ return (ms/1000).toFixed(1)+" s"; }
+function qElapsed(){ return performance.now()-Q.t0+Q.pen; }
+function options(ri){
+  var right=R[ri], pool=[];
+  TWINS.forEach(function(t){ var o=t[0]===right.r?t[1]:(t[1]===right.r?t[0]:null); if(o){ var k=R.findIndex(function(x){ return x.r===o; }); if(k>=0&&pool.indexOf(k)<0) pool.push(k); } });
+  pool=shuffle(pool).slice(0,1);
+  shuffle(R.map(function(_,i){ return i; })).forEach(function(i){ if(i!==ri && pool.indexOf(i)<0 && pool.length<3 && R[i].r!==right.r) pool.push(i); });
+  return shuffle(pool.concat([ri]));
+}
+function qShow(){
+  var c=Q.list[Q.i], ri=CH[c].ri;
+  $("qCh").textContent=c; $("qCount").textContent=(Q.i+1)+" / "+Q.list.length; $("qWrong").textContent=Q.wrong+" wrong"; $("qFb").textContent=""; $("qFb").className="qfb";
+  $("qOpts").innerHTML=options(ri).map(function(i){ return '<button type="button" class="qopt" data-i="'+i+'"><span class="r han">'+R[i].r+'</span><span class="m">'+R[i].m+'</span></button>'; }).join("");
+  Q.busy=false;
+}
+$("qOpts").addEventListener("click",function(e){ var b=e.target.closest(".qopt"); if(!b||!Q||Q.busy) return; Q.busy=true;
+  var c=Q.list[Q.i], ri=CH[c].ri, pick=+b.dataset.i, fb=$("qFb");
+  var rb=$("qOpts").querySelector('[data-i="'+ri+'"]'); rb.classList.add("right");
+  if(pick===ri){ fb.className="qfb ok"; fb.textContent="✓ "+c+" "+CH[c].py; }
+  else { b.classList.add("wrongpick"); Q.wrong++; Q.pen+=PEN; Q.miss.push(c); fb.className="qfb bad"; fb.textContent="+5 s · "+c+" → "+R[ri].r+" ("+R[ri].m.toLowerCase()+")"; }
+  $("qWrong").textContent=Q.wrong+" wrong";
+  setTimeout(function(){ Q.i++; if(Q.i>=Q.list.length) qFinish(); else qShow(); }, pick===ri?380:1300);
+});
+function qStart(){
+  var nm=$("qName").value.trim(); if(!nm){ $("qName").focus(); $("qName").placeholder="Type your name first"; return; }
+  st.qname=nm; save();
+  Q={list:shuffle(Object.keys(CH)).slice(0,QN), i:0, wrong:0, pen:0, miss:[], t0:performance.now(), busy:false};
+  $("qDone").hidden=true; $("qPlay").hidden=false; renderQuizGate(); qShow();
+  clearInterval(qTimer); qTimer=setInterval(function(){ if(Q) $("qTime").textContent=fmt(qElapsed()); },100);
+  $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("qGo").addEventListener("click",qStart);
+$("qName").addEventListener("keydown",function(e){ if(e.key==="Enter") qStart(); });
+function qFinish(){
+  clearInterval(qTimer); var total=Math.round(qElapsed()), run={name:st.qname, time:total, wrong:Q.wrong, at:Date.now()}, miss=Q.miss; Q=null;
+  $("qTime").textContent=fmt(total); $("qPlay").hidden=true;
+  var pb=!st.qbest||total<st.qbest; if(pb){ st.qbest=total; }
+  st.qlocal=(st.qlocal||[]).filter(function(r){ return r.name!==run.name || r.time<=run.time; });
+  if(!st.qlocal.some(function(r){ return r.name===run.name; })) st.qlocal.push(run);
+  st.qlocal.sort(function(a,b){ return a.time-b.time; }); st.qlocal=st.qlocal.slice(0,10); save();
+  var d=$("qDone"); d.hidden=false;
+  d.innerHTML='<p class="qres">Your time: <b>'+fmt(total)+'</b> ('+run.wrong+' wrong'+(run.wrong?', +'+(run.wrong*5)+' s':'')+')'+(pb?' · <b style="font-size:20px">New personal best!</b>':' · Your best: '+fmt(st.qbest))+'</p>'+
+    (miss.length?'<p>Review: <span class="han" style="font-size:22px;font-weight:700">'+miss.map(function(c){ return c+'→'+R[CH[c].ri].r; }).join('　')+'</span></p>':'<p>Perfect round, no mistakes!</p>')+
+    '<div class="actions"><button type="button" class="big" id="qAgain">Play again</button></div>';
+  $("qAgain").onclick=qStart; renderQuizGate(); postScore(run); renderBoard();
+}
+function postScore(run){
+  if(!qDb||!qUid){ return; }
+  var ref=qDb.doc("scores/"+qUid);
+  ref.get().then(function(snap){ var old=snap.exists?snap.data():null;
+    if(old && typeof old.time==="number" && old.time<=run.time && old.name===run.name) return;
+    var best=(old && typeof old.time==="number" && old.time<=run.time)?{name:run.name,time:old.time,wrong:old.wrong||0,at:old.at||run.at}:run;
+    return ref.set(best);
+  }).catch(function(){ $("bNote").textContent="Your time is saved on this device, but it couldn’t be posted to the class leaderboard."; });
+}
+function renderBoard(){
+  var live=qBoardLive&&qRows, rows=live?qRows:(st.qlocal||[]);
+  $("bTitle").textContent=live?"Class leaderboard · top 10":"Leaderboard on this device";
+  $("bList").innerHTML=rows.length?rows.map(function(r,i){ return '<li'+(r.me||(!live&&r.name===st.qname)?' class="me"':'')+'><span class="rk">'+(i+1)+'</span><span class="nm"></span><span class="tm">'+fmt(r.time)+'</span><span class="wr">'+(r.wrong||0)+' wrong</span></li>'; }).join(""):'<li class="empty" style="display:block">No times yet. Be the first!</li>';
+  var nms=$("bList").querySelectorAll(".nm"); rows.forEach(function(r,i){ if(nms[i]) nms[i].textContent=String(r.name||"Student").slice(0,24); });
+}
+$("qName").value=st.qname||"";
+(function(){ var b=$("bClear"), t=null, lbl=b.textContent;
+  b.addEventListener("click",function(){ if(!qDb) return;
+    if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent="Tap again to erase every time"; t=setTimeout(function(){ b.classList.remove("armed"); b.textContent=lbl; },4000); return; }
+    clearTimeout(t); b.classList.remove("armed"); b.textContent=lbl;
+    qDb.collection("scores").limit(1000).get().then(function(snap){ return snap.docs.reduce(function(p,d){ return p.then(function(){ return qDb.doc("scores/"+d.id).delete(); }); },Promise.resolve()); })
+      .then(function(){ $("bNote").textContent="Leaderboard cleared."; }).catch(function(){ $("bNote").textContent="Couldn’t clear the leaderboard. Try again."; });
+  }); })();
+(async function(){
+  if(!(window.claude&&window.claude.use)){ $("bNote").textContent="Times are saved on this device."; return; }
+  try{
+    var user=await window.claude.use("user");
+    if(user){ qOwner=!!(await user.isOwner()); qUid=await user.id(); }
+    if(qOwner){ $("bClear").hidden=false; renderQuizGate(); }
+    qDb=await window.claude.use("db");
+    if(!qDb){ $("bNote").textContent="Times are saved on this device."; return; }
+    var to=setTimeout(function(){ if(!qBoardLive) $("bNote").textContent="The class leaderboard can’t be reached right now. Showing this device’s times."; },10000);
+    qDb.collection("scores").orderBy("time").limit(10).onSnapshot(function(snap){
+      if(!snap.metadata.fromCache){ clearTimeout(to); $("bNote").textContent=qOwner?"You are the teacher: you can try the challenge any time and clear the board.":""; }
+      qRows=snap.docs.filter(function(d){ var x=d.data(); return x && typeof x.time==="number"; }).map(function(d){ var x=d.data(); return {name:x.name,time:x.time,wrong:x.wrong,me:d.id===qUid}; });
+      qBoardLive=true; renderBoard();
+    },function(){ clearTimeout(to); qBoardLive=false; $("bNote").textContent="The class leaderboard isn’t available. Showing this device’s times."; renderBoard(); });
+  }catch(e){ $("bNote").textContent="Times are saved on this device."; }
+})();
+
+function renderAll(){ $("hideMean").checked=!!st.hide; document.body.classList.toggle("hide-meanings",!!st.hide); renderHoods(); renderMap(); updateMeter(); setMsg("info",""); nextCard(); checkUnlock(); renderBoard(); }
 renderAll();
 </script>
 </body></html>

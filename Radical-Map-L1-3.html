@@ -159,6 +159,8 @@ h1 .han{font-weight:700;letter-spacing:0;margin-right:.15em}
   .qopt .r{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.stk-pop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(20,20,20,.45);padding:16px}.stk-box{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:22px 26px;max-width:360px;width:100%;text-align:center;display:grid;gap:10px;justify-items:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}.stk-box h3{margin:0;font:800 24px/1.2 var(--display)}.stk-box p{margin:0}.stk-box img{width:min(220px,60vw);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}@media (prefers-reduced-motion:no-preference){.stk-box img{animation:stkpop .7s cubic-bezier(.2,1.6,.4,1) both}}@keyframes stkpop{0%{transform:scale(.1) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 </style>
 
 <div class="wrap">
@@ -330,6 +332,17 @@ function fly(houseEl,done){
 }
 $("skipBtn").addEventListener("click",function(){ if(!cur) return; var ms=mapState(st.hood); ms.deck.push(ms.deck.shift()); ms.streak=0; save(); updateMeter(); setMsg("info","Skipped. <span class=\"w\">"+cur+"</span> will come back later."); nextCard(); });
 
+/* sticker pop-up: random bao sticker, no repeats (across all radical maps) until all 21 are used */
+var BAO_N=21;
+function baoPick(){ var seen=[]; try{ seen=JSON.parse(localStorage.getItem('zhuBaoStickersSeen')||'[]'); }catch(e){}
+  var pool=[],k; for(k=1;k<=BAO_N;k++) if(seen.indexOf(k)<0) pool.push(k); if(!pool.length){ seen=[]; for(k=1;k<=BAO_N;k++) pool.push(k); }
+  var n=pool[Math.floor(Math.random()*pool.length)]; seen.push(n); try{ localStorage.setItem('zhuBaoStickersSeen',JSON.stringify(seen)); }catch(e){} return n; }
+function stickerPop(why){ var n=baoPick(), o=document.createElement('div'); o.className='stk-pop'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','You earned a sticker');
+  o.innerHTML='<div class="stk-box"><h3>You earned a sticker!</h3><p>'+why+'</p><img src="stickers/bao'+('0'+n).slice(-2)+'.webp" alt="Sticker"><button type="button" class="big">Yay! 好的</button></div>';
+  var close=function(){ o.remove(); document.removeEventListener('keydown',esc); }, esc=function(e){ if(e.key==='Escape') close(); };
+  o.querySelector('button').onclick=close; o.addEventListener('click',function(e){ if(e.target===o) close(); }); document.addEventListener('keydown',esc);
+  o.querySelector('img').onerror=function(){ close(); };
+  document.body.appendChild(o); setTimeout(function(){ var b=o.querySelector('button'); if(b) b.focus(); },50); }
 function finish(){
   var ms=mapState(st.hood), tot=charsOf(st.hood).length, first=tot-ms.missed.length, H=HOODS.find(function(h){ return h.n===st.hood; });
   $("play").hidden=true; $("info").innerHTML=""; var d=$("done"); d.hidden=false;
@@ -346,6 +359,7 @@ function finish(){
   if($("reviewBtn")) $("reviewBtn").onclick=function(){ var m=ms.missed.slice(); ms.placed=ms.placed.filter(function(c){ return m.indexOf(c)<0; }); ms.deck=shuffle(m); ms.missed=[]; ms.review=true; ms.streak=0; save(); renderAll(); };
   if($("nextBtn")) $("nextBtn").onclick=function(){ st.hood=nextH; save(); renderAll(); window.scrollTo({top:0,behavior:"smooth"}); };
   $("againBtn").onclick=function(){ restart(); };
+  if(!ms.review) setTimeout(function(){ stickerPop(H.name+" is complete!"); },400);
 }
 function restart(){ delete st.maps["h"+st.hood]; save(); setMsg("info",""); renderAll(); }
 (function(){ var b=$("resetBtn"), t=null, lbl=b.textContent;
@@ -410,6 +424,7 @@ function qFinish(){
     (miss.length?'<p>Review: <span class="han" style="font-size:22px;font-weight:700">'+miss.map(function(c){ return c+'→'+R[CH[c].ri].r; }).join('　')+'</span></p>':'<p>Perfect round, no mistakes!</p>')+
     '<div class="actions"><button type="button" class="big" id="qAgain">Play again</button></div>';
   $("qAgain").onclick=qStart; renderQuizGate(); postScore(run); renderBoard();
+  setTimeout(function(){ stickerPop("You finished the Radical Challenge in "+fmt(total)+"!"); },400);
 }
 function postScore(run){
   if(!qDb||!qUid){ return; }

@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Basic Character Pictures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: step tabs on top; each scene = a picture stage (left) + character tray (right; below on phones). */
+:root{
+  --paper:#f3f1ea; --surface:#ffffff; --ink:#1f2a2a; --muted:#5d6966; --line:#cfd4cc; --soft:#e7ece4;
+  --accent:#c2412d; --accent-soft:#fbe4de; --ok:#1f8a55; --ok-soft:#dcf2e4; --bad:#c0392b; --bad-soft:#fbe1dd;
+  --py:#1f5fbf; --def:#b0561a; --glow:#ffd84d; --focus:#2676ad; --tile:#fffbea; --tile-edge:#2b2b2b; --stamp:#d32f2f;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --han:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#151a19; --surface:#1d2423; --ink:#e8eeec; --muted:#a2b0ac; --line:#34413e; --soft:#22302c;
+  --accent:#ff8a70; --accent-soft:#3c221c; --ok:#5fd394; --ok-soft:#173726; --bad:#ff8a7c; --bad-soft:#3e1d19;
+  --py:#8ab8ff; --def:#f4a261; --glow:#ffd84d; --focus:#7cb9e8; --tile:#2a2f22; --tile-edge:#e8eeec; --stamp:#ff6b5e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#151a19; --surface:#1d2423; --ink:#e8eeec; --muted:#a2b0ac; --line:#34413e; --soft:#22302c;
+  --accent:#ff8a70; --accent-soft:#3c221c; --ok:#5fd394; --ok-soft:#173726; --bad:#ff8a7c; --bad-soft:#3e1d19;
+  --py:#8ab8ff; --def:#f4a261; --glow:#ffd84d; --focus:#7cb9e8; --tile:#2a2f22; --tile-edge:#e8eeec; --stamp:#ff6b5e; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--body)}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1,h2,p{margin:0}
+.han{font-family:var(--han)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{display:grid;gap:6px}
+.top{font-size:14px;color:var(--muted)}
+h1{font:800 clamp(30px,5vw,48px)/1.05 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h1 .han{margin-right:.2em}
+.lede{max-width:70ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.stepbtn{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:800;display:flex;gap:8px;align-items:center}
+.stepbtn .ck{color:var(--ok)}
+.stepbtn[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stepbtn[aria-current="step"] .ck{color:inherit}
+
+.scene{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:clamp(14px,2.5vw,24px);display:grid;gap:14px}
+.scene h2{font:800 clamp(22px,3.4vw,30px)/1.15 var(--display)}
+.scene h2 .han{margin-right:.25em}
+.task{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.layout{grid-template-columns:1fr}}
+
+/* Stage */
+.stage-wrap{display:grid;gap:8px;min-width:0}
+.stage{position:relative;width:100%;aspect-ratio:4/3;max-width:100%;border-radius:14px;background:#fff;border:2px solid var(--line);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage.drawing canvas{pointer-events:auto;cursor:crosshair}
+.stage.drawing .tile{pointer-events:none}
+.stage.armed{outline:3px dashed var(--accent);outline-offset:-3px}
+.tile{position:absolute;transform:translate(-50%,-50%) scale(var(--s,1));border:2px solid var(--tile-edge);background:var(--tile);color:#1f2a2a;border-radius:10px;min-width:54px;height:54px;padding:0 6px;display:grid;place-items:center;font:700 34px/1 var(--han);box-shadow:0 3px 0 var(--tile-edge);touch-action:none}
+.tile .pic{font-size:34px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.tile .sub{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:700 13px/1 var(--han);color:var(--ink);background:var(--surface);border-radius:4px;padding:1px 4px;white-space:nowrap}
+.tile.sel{outline:3px solid var(--focus);outline-offset:2px}
+.tile.snap{background:var(--ok-soft);border-color:var(--ok);box-shadow:0 3px 0 var(--ok);color:var(--ink)}
+.tile.bounce{animation:bounce .45s}
+@keyframes bounce{25%{transform:translate(-50%,-50%) translateX(-8px)}75%{transform:translate(-50%,-50%) translateX(8px)}}
+.target{position:absolute;transform:translate(-50%,-50%);width:10%;aspect-ratio:1;border-radius:50%;border:3px dashed var(--accent);background:color-mix(in srgb,var(--glow) 30%,transparent);pointer-events:none;animation:pulse 1.6s ease-in-out infinite}
+.target.bonus{border-color:var(--py)}
+.target.done{display:none}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.12)}}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);border:2px solid var(--tile-edge);background:var(--tile);color:#1f2a2a;border-radius:10px;min-width:54px;height:54px;padding:0 6px;display:grid;place-items:center;font:700 34px/1 var(--han);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.stagebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sm{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:5px 11px;font-size:14px;font-weight:800}
+.sm[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sm.danger{color:var(--bad)}
+.sm.armed{background:var(--bad);color:#fff;border-color:var(--bad)}
+.swatches{display:flex;gap:6px;align-items:center}
+.sw{width:28px;height:28px;border-radius:50%;border:3px solid var(--surface);outline:2px solid var(--line);padding:0}
+.sw[aria-pressed="true"]{outline:3px solid var(--ink)}
+.penbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
+.selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:8px 10px}
+
+/* Tray */
+.tray{display:grid;gap:10px;align-content:start;min-width:0}
+.tray h3{margin:0;font:800 16px var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--tile-edge);background:var(--tile);color:#1f2a2a;border-radius:10px;padding:6px 8px 4px;display:grid;justify-items:center;min-width:64px;box-shadow:0 3px 0 var(--tile-edge);touch-action:none}
+.chip .c{font:700 30px/1.05 var(--han)}
+.chip .p{font:700 13px/1.2 var(--body);color:#1f5fbf}
+.chip.used{background:var(--ok-soft);border-color:var(--ok);box-shadow:0 3px 0 var(--ok)}
+.chip.armed{outline:3px solid var(--accent);outline-offset:2px}
+.chip.gone{opacity:.35}
+.info{min-height:2.6em;font-size:20px;line-height:1.35}
+.info .w{font:700 1.2em var(--han)} .info .ipy{color:var(--py);font-weight:800} .info .ien{color:var(--def);font-weight:700}
+.msg{min-height:1.4em;font-weight:700}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
+.goal{font-size:15px;font-weight:700;color:var(--muted)}
+.goal.done{color:var(--ok)}
+.frame{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 22px var(--han)}
+.frame input{flex:1 1 220px;min-width:0;border:2px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--paper);font:500 20px var(--han)}
+.next{display:flex;justify-content:flex-end}
+.saybox{display:grid;gap:4px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.saybox .tr{font-size:17px;margin:0} .saybox .tr .ipy{color:var(--py);font-weight:800} .saybox .tr .ien{color:var(--def);font-weight:700}
+.saybox .fill{font-size:15px;color:var(--muted);margin:0} .saybox .fill b{color:var(--ink)}
+.whybox{display:grid;gap:8px;background:var(--surface);border:2px dashed var(--py);border-radius:12px;padding:10px 12px}
+.whybox h4{margin:0;font:800 15px var(--display);color:var(--py)}
+.whybox p{margin:0;font-size:15px;line-height:1.45}
+.whybox .w{font:700 22px var(--han);margin-right:4px}
+.whybox .ipy{color:var(--py);font-weight:800} .whybox .ien{color:var(--def);font-weight:700}
+.big{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 18px;font-weight:800}
+
+/* Finish card */
+.card{background:var(--surface);border:3px solid var(--ok);border-radius:18px;padding:clamp(16px,3vw,26px);display:grid;gap:14px}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.card .who{font:800 clamp(30px,6vw,48px)/1.1 var(--display);color:#1f4e9c;overflow-wrap:anywhere}
+.card .sub{font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.minis{grid-template-columns:1fr}}
+.mini{display:grid;gap:4px}
+.mini .stage{pointer-events:none}
+.mini .tile{min-width:30px;height:30px;font-size:19px;border-radius:6px;box-shadow:none;padding:0 3px}
+.mini .tile .pic{font-size:19px}
+.mini .tile .sub{display:none}
+.mini .target{display:none}
+.mini p{font:600 15px var(--han)}
+.checklist{display:flex;flex-wrap:wrap;gap:6px}
+.checklist span{font:700 22px/1 var(--han);border:2px solid var(--line);border-radius:8px;padding:5px 6px;color:var(--muted)}
+.checklist span.on{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.seal{width:120px;height:auto;flex:none;transform:rotate(-10deg)}
+.seal .ring{fill:none;stroke:var(--stamp)} .seal text{fill:var(--stamp)}
+.todo{color:var(--bad);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="top">Ms. Zhu’s Mandarin Classroom · 祝老师</p>
+    <h1><span class="han">基本字</span>Basic Character Pictures</h1>
+    <p class="lede">Use the basic characters we learned to make three pictures. Drag a character into the picture, or tap it and then tap where it goes. Each character says its name when you place it.</p>
+    <nav class="steps" id="steps" aria-label="Pictures"></nav>
+  </header>
+
+  <!-- Scene 1: door -->
+  <section class="scene" id="sc-door" data-scene="door">
+    <h2><span class="han">门</span>What and who are inside the door?</h2>
+    <p class="task">Put at least <b>6</b> different characters inside the door. You can use a character more than once. Turn on <b>Pictures</b> to see what each one shows, and use the <b>pen</b> to add your own drawings.</p>
+    <div class="layout">
+      <div class="stage-wrap">
+        <div class="stage" id="st-door"></div>
+        <div class="selbar" id="sb-door" hidden><span>Selected:</span><button type="button" class="sm" data-act="bigger">Bigger</button><button type="button" class="sm" data-act="smaller">Smaller</button><button type="button" class="sm danger" data-act="remove">Remove</button></div>
+        <div class="stagebar" id="bar-door"></div>
+        <div class="penbar" id="pen-door" hidden></div>
+      </div>
+      <div class="tray">
+        <h3>Characters</h3>
+        <div class="chips" id="tray-door"></div>
+        <p class="info" id="info-door" aria-live="polite"></p>
+        <p class="goal" id="goal-door"></p>
+      </div>
+    </div>
+    <div class="saybox">
+      <label class="frame" for="say-door">门里有 <input id="say-door" type="text" autocomplete="off" placeholder="马、人、女"></label>
+      <p class="tr"><span class="ipy">Mén lǐ yǒu …</span> · <span class="ien">Inside the door there are …</span></p>
+      <p class="fill"><b>Fill in:</b> a list of the characters you put inside the door.</p>
+    </div>
+    <div class="next"><button type="button" class="big" data-go="me">Next: 我 Photo of me →</button></div>
+  </section>
+
+  <!-- Scene 2: me -->
+  <section class="scene" id="sc-me" data-scene="me" hidden>
+    <h2><span class="han">我</span>Label the body parts. Create a photo of me.</h2>
+    <p class="task">Drag each character to the glowing spot where it belongs. Done early? Try the two <b>bonus</b> characters (blue spots).</p>
+    <div class="layout">
+      <div class="stage-wrap">
+        <div class="stage" id="st-me"></div>
+        <div class="stagebar" id="bar-me"></div>
+      </div>
+      <div class="tray">
+        <h3>Characters</h3>
+        <div class="chips" id="tray-me"></div>
+        <p class="info" id="info-me" aria-live="polite"></p>
+        <p class="msg" id="msg-me" aria-live="polite"></p>
+        <p class="goal" id="goal-me"></p>
+        <div class="whybox">
+          <h4>Bonus: why do 又 and 寸 go there?</h4>
+          <p><span class="w">又</span><span class="ipy">yòu</span> · <span class="ien">again</span><br>The oldest 又 was a drawing of a <b>right hand</b> (three fingers and an arm). So 又 goes on a hand. Today it means “again,” but you still see the hand in 友 (friend: two hands together) and 双 (a pair).</p>
+          <p><span class="w">寸</span><span class="ipy">cùn</span> · <span class="ien">inch</span><br>寸 is 又 (the hand) plus a <b>dot</b>. The dot marks the spot on your <b>wrist</b>, about one inch below the hand, where a Chinese doctor feels your pulse. That is why 寸 means “inch” and goes on the wrist.</p>
+        </div>
+      </div>
+    </div>
+    <div class="saybox">
+      <label class="frame" for="say-me">这是我的照片。我叫 <input id="say-me" type="text" autocomplete="off" placeholder="Your name">。</label>
+      <p class="tr"><span class="ipy">Zhè shì wǒ de zhàopiàn. Wǒ jiào …</span> · <span class="ien">This is my photo. My name is …</span></p>
+      <p class="fill"><b>Fill in:</b> your name. Use your Chinese name if you have one, for example 我叫<b>王朋</b>。</p>
+    </div>
+    <div class="next"><button type="button" class="big" data-go="nature">Next: 画 Scenic picture →</button></div>
+  </section>
+
+  <!-- Scene 3: nature -->
+  <section class="scene" id="sc-nature" data-scene="nature" hidden>
+    <h2><span class="han">画</span>Look for characters in nature. Draw a scenic picture in the frame.</h2>
+    <p class="task">Build a landscape with at least <b>8</b> different characters: the sun or moon in the sky, mountains, trees, water, rain… Make them bigger or smaller, and add your own drawing with the <b>pen</b>.</p>
+    <div class="layout">
+      <div class="stage-wrap">
+        <div class="stage" id="st-nature"></div>
+        <div class="selbar" id="sb-nature" hidden><span>Selected:</span><button type="button" class="sm" data-act="bigger">Bigger</button><button type="button" class="sm" data-act="smaller">Smaller</button><button type="button" class="sm danger" data-act="remove">Remove</button></div>
+        <div class="stagebar" id="bar-nature"></div>
+        <div class="penbar" id="pen-nature" hidden></div>
+      </div>
+      <div class="tray">
+        <h3>Characters</h3>
+        <div class="chips" id="tray-nature"></div>
+        <p class="info" id="info-nature" aria-live="polite"></p>
+        <p class="goal" id="goal-nature"></p>
+      </div>
+    </div>
+    <div class="saybox">
+      <label class="frame" for="say-nature">我的画里有 <input id="say-nature" type="text" autocomplete="off" placeholder="山、木、水"></label>
+      <p class="tr"><span class="ipy">Wǒ de huà lǐ yǒu …</span> · <span class="ien">In my picture there are …</span></p>
+      <p class="fill"><b>Fill in:</b> a list of the characters you used in your picture.</p>
+    </div>
+    <div class="next"><button type="button" class="big" data-go="finish">Finish →</button></div>
+  </section>
+
+  <!-- Finish -->
+  <section class="scene" id="sc-finish" data-scene="finish" hidden>
+    <h2>Finish</h2>
+    <div id="card"></div>
+    <p>Take a screenshot of this card and upload it to Canvas.</p>
+    <div class="stagebar"><button type="button" class="sm danger" id="resetAll">Start everything over</button></div>
+  </section>
+</div>
+
+<script>
+/* ---------- Data: [pinyin, meaning, picture] ---------- */
+var C={"门":["mén","door","🚪"],"马":["mǎ","horse","🐴"],"人":["rén","person","🧍"],"女":["nǚ","woman; female","👩"],"子":["zǐ","child","👶"],"大":["dà","big","🐘"],"小":["xiǎo","small","🐜"],
+"贝":["bèi","shell","🐚"],"工":["gōng","work; tool","🛠️"],"刀":["dāo","knife","🔪"],"力":["lì","strength","💪"],
+"口":["kǒu","mouth","👄"],"目":["mù","eye","👁️"],"心":["xīn","heart","❤️"],"手":["shǒu","hand","✋"],"足":["zú","foot","🦶"],
+"山":["shān","mountain","⛰️"],"石":["shí","rock; stone","🪨"],"田":["tián","field","🌾"],"土":["tǔ","soil; earth","🌱"],"木":["mù","tree; wood","🌳"],"火":["huǒ","fire","🔥"],"水":["shuǐ","water","💧"],
+"天":["tiān","sky; day","🌤️"],"雨":["yǔ","rain","🌧️"],"日":["rì","sun; day","☀️"],"月":["yuè","moon; month","🌙"],"夕":["xī","sunset; evening","🌇"],
+"又":["yòu","again (first a picture of a hand)","🤚"],"寸":["cùn","inch (a spot on the wrist)","📏"]};
+var ALL=Object.keys(C);
+var SC={
+  door:{chars:["马","人","女","子","大","小","贝","工","刀","力"],need:6,free:true,area:[22,18,78,95]},
+  me:{chars:["目","口","心","手","足"],bonus:["又","寸"]},
+  nature:{chars:["山","石","田","土","木","火","水","天","雨","日","月","夕"],need:8,free:true,area:[13,16,87,86]}
+};
+/* body targets (% of stage) */
+var TG={"目":[50,20],"口":[50,35],"心":[50,54],"手":[84,36],"足":[63,93],"又":[16,36],"寸":[29,42]};
+var HINT={"目":"目 is what you see with.","口":"口 is what you eat and talk with.","心":"心 is inside your chest.","手":"手 is at the end of your arm.","足":"足 is what you walk on.","又":"又 started as a picture of a hand. Try the other hand.","寸":"寸 marks a spot on the wrist, one inch below the hand."};
+var COLORS=["#1f2a2a","#d62828","#2a9d3a","#1f6fd1","#f08a00"];
+
+var $=function(id){return document.getElementById(id);};
+var KEY="zhu-basic-char-pictures-v1";
+var S={step:"door",door:{tiles:[],strokes:[],pics:false,say:""},me:{placed:{},say:""},nature:{tiles:[],strokes:[],pics:false,say:""}};
+try{ var sv=JSON.parse(localStorage.getItem(KEY)||"null"); if(sv&&sv.door&&sv.me&&sv.nature) S=sv; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+var hasVoice="speechSynthesis" in window;
+function speak(t){ if(!hasVoice) return; try{ var u=new SpeechSynthesisUtterance(t); u.lang="zh-CN"; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function showInfo(sc,c){ var d=C[c]; $("info-"+sc).innerHTML='<span class="w">'+c+'</span> <span class="ipy">'+d[0]+'</span> · <span class="ien">'+d[1]+'</span>'; }
+
+/* ---------- Backgrounds ---------- */
+var BG={
+ door:'<svg class="bg" viewBox="0 0 400 300" aria-hidden="true"><g stroke="#1f2a2a" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M100 30 Q124 46 132 78" stroke-width="24"/><path d="M96 104 L96 284" stroke-width="26"/><path d="M160 58 L306 58 L306 258 Q306 286 268 272" stroke-width="26"/></g></svg>',
+ me:'<svg class="bg" viewBox="0 0 400 300" aria-hidden="true"><g fill="#fff" stroke="#1f2a2a" stroke-width="3" stroke-linejoin="round"><circle cx="200" cy="74" r="50"/><path d="M178 122 C170 132 162 128 150 126 L72 98 C56 94 48 112 62 120 L150 150 L152 212 L128 272 C122 290 150 294 156 280 L184 212 L216 212 L244 280 C250 294 278 290 272 272 L248 212 L250 150 L338 120 C352 112 344 94 328 98 L250 126 C238 128 230 132 222 122 Z"/></g></svg>',
+ nature:'<svg class="bg" viewBox="0 0 400 300" aria-hidden="true"><path d="M200 22 l-10 -10 m10 10 l10 -10" stroke="#555" stroke-width="3" fill="none"/><rect x="26" y="26" width="348" height="252" rx="4" fill="#b8b8b8" stroke="#3a3a3a" stroke-width="4"/><rect x="40" y="40" width="320" height="224" fill="#fff" stroke="#3a3a3a" stroke-width="3"/><path d="M26 26 L40 40 M374 26 L360 40 M26 278 L40 264 M374 278 L360 264" stroke="#3a3a3a" stroke-width="2"/></svg>'
+};
+var CVS={}, PEN={door:{on:false,color:COLORS[0]},nature:{on:false,color:COLORS[0]}};
+function buildStage(sc){
+  var st=$("st-"+sc); st.innerHTML=BG[sc];
+  if(sc==="me"){ Object.keys(TG).forEach(function(c){ var t=document.createElement("span"); t.className="target"+(SC.me.bonus.indexOf(c)>=0?" bonus":""); t.id="tg-"+c; t.style.left=TG[c][0]+"%"; t.style.top=TG[c][1]+"%"; st.appendChild(t); }); }
+  else { var cv=document.createElement("canvas"); st.appendChild(cv); CVS[sc]=cv; }
+}
+/* ---------- Tiles ---------- */
+function tileHTML(c,pics){ return pics?'<span class="pic">'+C[c][2]+'</span><span class="sub">'+c+'</span>':c; }
+var SEL={door:-1,nature:-1};
+function renderTiles(sc){
+  var st=$("st-"+sc); st.querySelectorAll(".tile").forEach(function(t){ t.remove(); });
+  if(sc==="me"){
+    Object.keys(S.me.placed).forEach(function(c){ var t=document.createElement("div"); t.className="tile snap"; t.innerHTML=c; t.style.left=TG[c][0]+"%"; t.style.top=TG[c][1]+"%"; st.appendChild(t); var g=$("tg-"+c); if(g) g.classList.add("done"); });
+    Object.keys(TG).forEach(function(c){ var g=$("tg-"+c); if(g) g.classList.toggle("done",!!S.me.placed[c]); });
+  } else {
+    S[sc].tiles.forEach(function(o,i){ var t=document.createElement("div"); t.className="tile"+(SEL[sc]===i?" sel":""); t.dataset.i=i; t.innerHTML=tileHTML(o.c,S[sc].pics); t.style.left=o.x+"%"; t.style.top=o.y+"%"; t.style.setProperty("--s",o.s||1); t.setAttribute("aria-label",o.c+" "+C[o.c][0]); st.appendChild(t); });
+    $("sb-"+sc).hidden=SEL[sc]<0;
+  }
+  renderTray(sc); renderGoal(sc);
+}
+function renderTray(sc){
+  var used=usedIn(sc);
+  var list=SC[sc].chars.concat(SC[sc].bonus||[]);
+  $("tray-"+sc).innerHTML=list.map(function(c){ var g=sc==="me"&&S.me.placed[c]; return '<button type="button" class="chip'+(used[c]?" used":"")+(g?" gone":"")+(ARM.sc===sc&&ARM.c===c?" armed":"")+'" data-c="'+c+'"'+(g?' disabled':'')+'><span class="c han">'+c+'</span><span class="p">'+C[c][0]+'</span></button>'; }).join("");
+}
+function usedIn(sc){ var u={}; if(sc==="me") Object.keys(S.me.placed).forEach(function(c){u[c]=1;}); else S[sc].tiles.forEach(function(o){u[o.c]=1;}); return u; }
+function doneScene(sc){ if(sc==="me") return SC.me.chars.every(function(c){ return S.me.placed[c]; }); return Object.keys(usedIn(sc)).length>=SC[sc].need; }
+function renderGoal(sc){
+  var g=$("goal-"+sc), n;
+  if(sc==="me"){ n=SC.me.chars.filter(function(c){ return S.me.placed[c]; }).length; var b=SC.me.bonus.filter(function(c){ return S.me.placed[c]; }).length;
+    g.textContent=n+" / 5 body parts labeled"+(b?" · bonus "+b+" / 2":"")+(n===5?" ✓":""); }
+  else { n=Object.keys(usedIn(sc)).length; g.textContent=n+" / "+SC[sc].need+" different characters"+(n>=SC[sc].need?" ✓":""); }
+  g.classList.toggle("done",doneScene(sc)); renderSteps();
+}
+/* ---------- Placement: drag or tap-tap ---------- */
+var ARM={sc:null,c:null}, DRAG=null;
+function stagePoint(sc,cx,cy){ var r=$("st-"+sc).getBoundingClientRect(); if(cx<r.left||cx>r.right||cy<r.top||cy>r.bottom) return null; return [(cx-r.left)/r.width*100,(cy-r.top)/r.height*100]; }
+function clampArea(sc,p){ var a=SC[sc].area; return [Math.min(a[2],Math.max(a[0],p[0])),Math.min(a[3],Math.max(a[1],p[1]))]; }
+function placeNew(sc,c,p){
+  showInfo(sc,c); speak(c);
+  if(sc==="me"){ dropMe(c,p); return; }
+  p=clampArea(sc,p); S[sc].tiles.push({c:c,x:+p[0].toFixed(1),y:+p[1].toFixed(1),s:1}); SEL[sc]=S[sc].tiles.length-1; save(); renderTiles(sc);
+}
+function dropMe(c,p){
+  var best=null,bd=1e9; Object.keys(TG).forEach(function(k){ if(S.me.placed[k]) return; var dx=TG[k][0]-p[0], dy=(TG[k][1]-p[1])*.75, d=Math.sqrt(dx*dx+dy*dy); if(d<bd){bd=d;best=k;} });
+  var m=$("msg-me");
+  if(best===null||bd>11){ m.className="msg bad"; m.textContent="Drop "+c+" right on a glowing spot."; return; }
+  if(best===c){ S.me.placed[c]=1; save(); m.className="msg ok"; m.textContent="Yes! "+c+" "+C[c][0]+" · "+C[c][1]+"."+(c==="又"?" The oldest 又 was a picture of a hand.":c==="寸"?" The dot marks the wrist, one inch below the hand.":""); renderTiles("me"); return; }
+  m.className="msg bad"; m.textContent="Not there. Hint: "+HINT[c];
+  var g=$("tg-"+best); if(g){ g.style.borderColor="var(--bad)"; setTimeout(function(){ g.style.borderColor=""; },700); }
+}
+document.addEventListener("pointerdown",function(e){
+  var chip=e.target.closest(".chip"); var tile=e.target.closest(".stage .tile");
+  if(chip&&!chip.disabled){ var sc=chip.closest(".scene").dataset.scene; DRAG={kind:"new",sc:sc,c:chip.dataset.c,x0:e.clientX,y0:e.clientY,moved:false,ghost:null}; e.preventDefault(); return; }
+  if(tile){ var st=tile.closest(".stage"), sc2=st.closest(".scene").dataset.scene; if(sc2==="me"||PEN[sc2].on) return; var i=+tile.dataset.i; DRAG={kind:"move",sc:sc2,i:i,x0:e.clientX,y0:e.clientY,moved:false}; SEL[sc2]=i; showInfo(sc2,S[sc2].tiles[i].c); e.preventDefault(); return; }
+});
+document.addEventListener("pointermove",function(e){
+  if(!DRAG) return; var dx=e.clientX-DRAG.x0, dy=e.clientY-DRAG.y0;
+  if(!DRAG.moved && dx*dx+dy*dy<64) return; DRAG.moved=true;
+  if(DRAG.kind==="new"){ if(!DRAG.ghost){ var g=document.createElement("div"); g.className="ghost"; g.textContent=DRAG.c; document.body.appendChild(g); DRAG.ghost=g; } DRAG.ghost.style.left=e.clientX+"px"; DRAG.ghost.style.top=e.clientY+"px"; }
+  else { var p=stagePoint(DRAG.sc,e.clientX,e.clientY); if(p){ p=clampArea(DRAG.sc,p); var o=S[DRAG.sc].tiles[DRAG.i]; o.x=+p[0].toFixed(1); o.y=+p[1].toFixed(1); var t=$("st-"+DRAG.sc).querySelector('.tile[data-i="'+DRAG.i+'"]'); if(t){ t.style.left=o.x+"%"; t.style.top=o.y+"%"; } } }
+});
+document.addEventListener("pointerup",function(e){
+  if(!DRAG) return; var d=DRAG; DRAG=null; if(d.ghost) d.ghost.remove();
+  if(d.kind==="new"){
+    if(d.moved){ var p=stagePoint(d.sc,e.clientX,e.clientY); ARM={sc:null,c:null}; if(p) placeNew(d.sc,d.c,p); else renderTray(d.sc); }
+    else { ARM=(ARM.sc===d.sc&&ARM.c===d.c)?{sc:null,c:null}:{sc:d.sc,c:d.c}; showInfo(d.sc,d.c); speak(d.c); $("st-"+d.sc).classList.toggle("armed",!!ARM.c); renderTray(d.sc); }
+    return;
+  }
+  save(); renderTiles(d.sc);
+});
+document.addEventListener("pointercancel",function(){ if(DRAG&&DRAG.ghost) DRAG.ghost.remove(); DRAG=null; });
+["door","me","nature"].forEach(function(sc){
+  $("st-"+sc).addEventListener("click",function(e){
+    if(sc!=="me"&&PEN[sc].on) return;
+    if(ARM.sc===sc&&ARM.c&&!e.target.closest(".tile")){ var p=stagePoint(sc,e.clientX,e.clientY); var c=ARM.c; ARM={sc:null,c:null}; $("st-"+sc).classList.remove("armed"); if(p) placeNew(sc,c,p); else renderTray(sc); return; }
+    if(sc!=="me"&&!e.target.closest(".tile")&&SEL[sc]>=0){ SEL[sc]=-1; renderTiles(sc); }
+  });
+});
+["door","nature"].forEach(function(sc){
+  $("sb-"+sc).addEventListener("click",function(e){ var b=e.target.closest("[data-act]"); if(!b||SEL[sc]<0) return; var o=S[sc].tiles[SEL[sc]];
+    if(b.dataset.act==="bigger") o.s=Math.min(2.6,+(((o.s||1)+.25).toFixed(2)));
+    else if(b.dataset.act==="smaller") o.s=Math.max(.6,+(((o.s||1)-.25).toFixed(2)));
+    else { S[sc].tiles.splice(SEL[sc],1); SEL[sc]=-1; }
+    save(); renderTiles(sc); });
+});
+/* ---------- Stage bars: pictures + pen ---------- */
+function renderBar(sc){
+  if(sc==="me"){ $("bar-me").innerHTML='<button type="button" class="sm danger" id="clr-me">Clear the labels</button>'; armReset($("clr-me"),function(){ S.me.placed={}; save(); $("msg-me").textContent=""; renderTiles("me"); }); return; }
+  $("bar-"+sc).innerHTML='<button type="button" class="sm" id="pic-'+sc+'" aria-pressed="'+S[sc].pics+'">Pictures</button><button type="button" class="sm" id="pn-'+sc+'" aria-pressed="'+PEN[sc].on+'">Pen</button><button type="button" class="sm danger" id="clr-'+sc+'">Clear the picture</button>';
+  $("pic-"+sc).onclick=function(){ S[sc].pics=!S[sc].pics; save(); renderBar(sc); renderTiles(sc); };
+  $("pn-"+sc).onclick=function(){ PEN[sc].on=!PEN[sc].on; $("st-"+sc).classList.toggle("drawing",PEN[sc].on); if(PEN[sc].on){ SEL[sc]=-1; renderTiles(sc); } renderBar(sc); };
+  armReset($("clr-"+sc),function(){ S[sc].tiles=[]; S[sc].strokes=[]; SEL[sc]=-1; save(); renderTiles(sc); drawAll(sc); });
+  var pb=$("pen-"+sc); pb.hidden=!PEN[sc].on;
+  pb.innerHTML='<span class="swatches">'+COLORS.map(function(col){ return '<button type="button" class="sw" style="background:'+col+'" data-col="'+col+'" aria-label="Pen color" aria-pressed="'+(PEN[sc].color===col)+'"></button>'; }).join("")+'</span><button type="button" class="sm" data-pa="undo">Undo</button><span class="goal">Draw on the picture. Tap Pen again to move characters.</span>';
+  pb.onclick=function(e){ var s=e.target.closest(".sw"); if(s){ PEN[sc].color=s.dataset.col; renderBar(sc); return; } if(e.target.closest('[data-pa="undo"]')){ S[sc].strokes.pop(); save(); drawAll(sc); } };
+}
+function armReset(b,fn){ var t=null,l=b.textContent; b.addEventListener("click",function(){ if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent="Tap again to erase"; t=setTimeout(function(){ b.classList.remove("armed"); b.textContent=l; },3500); return; } clearTimeout(t); b.classList.remove("armed"); b.textContent=l; fn(); }); }
+/* ---------- Pen drawing ---------- */
+function sizeCanvas(sc){ var cv=CVS[sc]; if(!cv) return; var r=cv.getBoundingClientRect(); if(!r.width) return; var dpr=window.devicePixelRatio||1; cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); drawAll(sc); }
+function drawStroke(ctx,w,h,s){ if(!s.p.length) return; ctx.strokeStyle=s.c; ctx.lineWidth=Math.max(2,w*.008); ctx.lineCap="round"; ctx.lineJoin="round"; ctx.beginPath(); ctx.moveTo(s.p[0][0]/100*w,s.p[0][1]/100*h); s.p.forEach(function(q){ ctx.lineTo(q[0]/100*w,q[1]/100*h); }); if(s.p.length===1) ctx.lineTo(s.p[0][0]/100*w+.1,s.p[0][1]/100*h); ctx.stroke(); }
+function drawAll(sc,cv){ cv=cv||CVS[sc]; if(!cv) return; var ctx=cv.getContext("2d"); ctx.clearRect(0,0,cv.width,cv.height); S[sc].strokes.forEach(function(s){ drawStroke(ctx,cv.width,cv.height,s); }); }
+["door","nature"].forEach(function(sc){
+  var cur=null;
+  $("st-"+sc).addEventListener("pointerdown",function(e){ if(!PEN[sc].on) return; var p=stagePoint(sc,e.clientX,e.clientY); if(!p) return; e.preventDefault(); cur={c:PEN[sc].color,p:[[+p[0].toFixed(1),+p[1].toFixed(1)]]}; S[sc].strokes.push(cur); drawAll(sc); });
+  $("st-"+sc).addEventListener("pointermove",function(e){ if(!cur) return; var p=stagePoint(sc,e.clientX,e.clientY); if(!p) return; var last=cur.p[cur.p.length-1]; if(Math.abs(last[0]-p[0])+Math.abs(last[1]-p[1])<.6) return; cur.p.push([+p[0].toFixed(1),+p[1].toFixed(1)]); drawAll(sc); });
+  var end=function(){ if(cur){ cur=null; if(S[sc].strokes.length>300) S[sc].strokes.shift(); save(); } };
+  $("st-"+sc).addEventListener("pointerup",end); $("st-"+sc).addEventListener("pointerleave",end);
+});
+window.addEventListener("resize",function(){ sizeCanvas("door"); sizeCanvas("nature"); });
+/* ---------- Sentences ---------- */
+["door","me","nature"].forEach(function(sc){ var i=$("say-"+sc); i.value=S[sc].say||""; i.addEventListener("input",function(){ S[sc].say=i.value; save(); }); });
+/* ---------- Steps ---------- */
+var STEPS=[["door","1 · 门 Door"],["me","2 · 我 Me"],["nature","3 · 画 Picture"],["finish","Finish"]];
+function renderSteps(){ $("steps").innerHTML=STEPS.map(function(s){ var d=s[0]!=="finish"&&doneScene(s[0]); return '<button type="button" class="stepbtn" data-go="'+s[0]+'"'+(S.step===s[0]?' aria-current="step"':'')+'>'+s[1]+(d?' <span class="ck">✓</span>':'')+'</button>'; }).join(""); }
+function go(step){ S.step=step; save(); ARM={sc:null,c:null}; document.querySelectorAll(".stage.armed").forEach(function(s){ s.classList.remove("armed"); });
+  STEPS.forEach(function(s){ $("sc-"+s[0]).hidden=s[0]!==step; }); renderSteps();
+  if(step==="door"||step==="nature") requestAnimationFrame(function(){ sizeCanvas(step); });
+  if(step==="finish") renderCard(); window.scrollTo({top:0,behavior:"smooth"}); }
+document.addEventListener("click",function(e){ var b=e.target.closest("[data-go]"); if(b) go(b.dataset.go); });
+/* ---------- Finish card ---------- */
+function miniStage(sc){
+  var st=$("st-"+sc).cloneNode(true); st.removeAttribute("id"); st.classList.remove("armed","drawing"); st.querySelectorAll(".sel").forEach(function(t){ t.classList.remove("sel"); });
+  var cv=st.querySelector("canvas"); if(cv){ var img=document.createElement("canvas"); img.width=800; img.height=600; var src={door:1,nature:1}[sc]; drawAll(sc,img); cv.replaceWith(img); img.style.cssText="position:absolute;inset:0;width:100%;height:100%"; }
+  return st;
+}
+function renderCard(){
+  var nm=(S.me.say||"").trim(), u={}; ["door","me","nature"].forEach(function(sc){ Object.assign(u,usedIn(sc)); }); if(S.door.tiles.length) u["门"]=1;
+  var all=["door","me","nature"].every(doneScene);
+  var c=$("card"); c.className="card";
+  c.innerHTML='<div class="card-top"><div><p class="sub">Basic Character Pictures · 基本字</p><p class="who">'+(nm?esc(nm):'<span class="todo">Type your name in picture 2</span>')+'</p></div>'+
+    (all?'<svg class="seal" viewBox="0 0 160 160" role="img" aria-label="很好"><circle class="ring" cx="80" cy="80" r="62" stroke-width="7"/><circle class="ring" cx="80" cy="80" r="52" stroke-width="2"/><text x="80" y="97" text-anchor="middle" style="font:700 48px Noto Sans SC,PingFang SC,sans-serif">很好</text></svg>':'')+'</div>'+
+    '<div class="minis" id="minis"></div>'+
+    '<p><b>'+Object.keys(u).length+' / '+ALL.length+'</b> basic characters used</p><div class="checklist">'+ALL.map(function(k){ return '<span class="'+(u[k]?"on":"")+'">'+k+'</span>'; }).join("")+'</div>'+
+    (all?'':'<p class="todo">Not finished yet: '+["door","me","nature"].filter(function(sc){ return !doneScene(sc); }).map(function(sc){ return {door:"1 · 门 (6 characters)",me:"2 · 我 (all 5 body parts)",nature:"3 · 画 (8 characters)"}[sc]; }).join(", ")+'.</p>');
+  var mi=$("minis"); [["door","门里有"],["me","我的照片"],["nature","我的画里有"]].forEach(function(x){ var d=document.createElement("div"); d.className="mini"; d.appendChild(miniStage(x[0])); var p=document.createElement("p"); p.textContent=x[0]==="me"?("这是我的照片。"+(nm?"我叫"+nm+"。":"")):(x[1]+(S[x[0]].say||"").trim()+((S[x[0]].say||"").trim()?"。":"")); d.appendChild(p); mi.appendChild(d); });
+}
+armReset($("resetAll"),function(){ S={step:"door",door:{tiles:[],strokes:[],pics:false,say:""},me:{placed:{},say:""},nature:{tiles:[],strokes:[],pics:false,say:""}}; save(); ["door","me","nature"].forEach(function(sc){ $("say-"+sc).value=""; buildStage(sc); renderTiles(sc); renderBar(sc); }); go("door"); });
+/* ---------- No paste (typing practice) ---------- */
+document.addEventListener("paste",function(e){ if(e.target.tagName==="INPUT") e.preventDefault(); },true);
+/* ---------- Start ---------- */
+["door","me","nature"].forEach(function(sc){ buildStage(sc); renderBar(sc); renderTiles(sc); });
+go(S.step||"door");
+</script>
+</body>
+</html>

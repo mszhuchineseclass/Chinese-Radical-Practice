@@ -173,7 +173,7 @@ h1 .han{font-weight:700;letter-spacing:0;margin-right:.15em}
 @keyframes shglow{0%{box-shadow:0 0 0 0 rgba(242,183,5,.8)}100%{box-shadow:0 0 0 18px rgba(242,183,5,0)}}
 .sh-cap{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
 .bigpop{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(20,20,20,.35);pointer-events:none}
-.bigpop img{width:min(300px,62vw);height:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.bigpop img{width:min(440px,80vw,60vh);height:auto;filter:drop-shadow(0 0 28px rgba(255,214,90,.95)) drop-shadow(0 10px 20px rgba(0,0,0,.35))}
 .bigpop p{position:absolute;top:12%;left:0;right:0;text-align:center;font:800 clamp(24px,5vw,36px) var(--display);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:no-preference){.bigpop img{animation:bigpop .7s cubic-bezier(.2,1.7,.4,1) both}}
 @keyframes bigpop{0%{transform:scale(.1) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
@@ -515,11 +515,11 @@ $("qName").value=st.qname||"";
 
 
 /* ---------- Sticker house: one bao sticker per finished neighborhood (3 per map) ---------- */
-var PICK_N=35;
-function pickBao(){ var seen=[]; try{ seen=JSON.parse(localStorage.getItem('zhuBaoPickSeen')||'[]'); }catch(e){}
+var PICK_N=54;
+function pickBao(){ var seen=[]; try{ seen=JSON.parse(localStorage.getItem('zhuFoodSeen')||'[]'); }catch(e){}
   var pool=[],k; for(k=1;k<=PICK_N;k++) if(seen.indexOf(k)<0) pool.push(k); if(!pool.length){ seen=[]; for(k=1;k<=PICK_N;k++) pool.push(k); }
-  var n=pool[Math.floor(Math.random()*pool.length)]; seen.push(n); try{ localStorage.setItem('zhuBaoPickSeen',JSON.stringify(seen)); }catch(e){} return n; }
-function pickSrc(n){ return 'stickers/pick'+('0'+n).slice(-2)+'.webp'; }
+  var n=pool[Math.floor(Math.random()*pool.length)]; seen.push(n); try{ localStorage.setItem('zhuFoodSeen',JSON.stringify(seen)); }catch(e){} return n; }
+function pickSrc(n){ return 'stickers/food'+('0'+n).slice(-2)+'.webp'; }
 function renderHouse(){ var s=st.stk||{}, got=0;
   [1,2,3].forEach(function(h){ var sl=$("shs"+h); if(!sl) return; if(s[h]){ got++; sl.innerHTML='<img src="'+pickSrc(s[h])+'" alt="Sticker">'; sl.classList.add("full"); } else { sl.textContent=h; sl.classList.remove("full"); } });
   if($("shCap")) $("shCap").textContent = got===3 ? "All 3 stickers! Now try the Radical Challenge." : got+" / 3 stickers · finish a neighborhood to earn one"; }
@@ -528,14 +528,14 @@ function houseAward(h){ if(!(h>=1&&h<=3)) return; st.stk=st.stk||{}; if(st.stk[h
   var o=document.createElement('div'); o.className='bigpop'; o.innerHTML='<p>You earned a sticker!</p><img src="'+pickSrc(n)+'" alt="Sticker">'; document.body.appendChild(o);
   var slot=$("shs"+h), img=o.querySelector('img');
   var land=function(){ o.remove(); renderHouse(); if(slot){ slot.classList.remove("glow"); void slot.offsetWidth; slot.classList.add("glow"); } };
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches || !img.animate || !slot){ setTimeout(land,1200); return; }
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches || !img.animate || !slot){ setTimeout(land,2200); return; }
   setTimeout(function(){
     slot.scrollIntoView({block:"nearest",behavior:"smooth"});
     setTimeout(function(){ var a=img.getBoundingClientRect(), b=slot.getBoundingClientRect(), dx=(b.left+b.width/2)-(a.left+a.width/2), dy=(b.top+b.height/2)-(a.top+a.height/2), sc=b.width/a.width;
       o.style.background='transparent'; o.querySelector('p').remove();
-      var an=img.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+') rotate(720deg)'}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
+      var an=img.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+') rotate(720deg)'}],{duration:1300,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
       an.onfinish=land; },350);
-  },1300); }
+  },2200); }
 
 /* ---------- Challenge stickers: a new random sticker every finished round ---------- */
 function renderCShelf(){ var a=st.cstk||[], row=$("cShelf"); if(!row) return;
@@ -545,12 +545,12 @@ function challengeAward(score){ st.cstk=st.cstk||[]; var n=pickBao(); st.cstk.pu
   var k=st.cstk.length-1, tgt=$("cs"+k); if(tgt) tgt.classList.add("landing");
   var o=document.createElement('div'); o.className='bigpop'; o.innerHTML='<p>'+score+' / '+QN+' — you earned a sticker!</p><img src="'+pickSrc(n)+'" alt="Sticker">'; document.body.appendChild(o);
   var img=o.querySelector('img'), land=function(){ o.remove(); if(tgt) tgt.classList.remove("landing"); };
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches || !img.animate || !tgt){ setTimeout(land,1200); return; }
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches || !img.animate || !tgt){ setTimeout(land,2200); return; }
   setTimeout(function(){ tgt.scrollIntoView({block:"nearest",behavior:"smooth"});
     setTimeout(function(){ var a=img.getBoundingClientRect(), b=tgt.getBoundingClientRect(), dx=(b.left+b.width/2)-(a.left+a.width/2), dy=(b.top+b.height/2)-(a.top+a.height/2), sc=b.width/a.width;
       o.style.background='transparent'; var pp=o.querySelector('p'); if(pp) pp.remove();
-      img.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+') rotate(720deg)'}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=land; },350);
-  },1300); }
+      img.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+') rotate(720deg)'}],{duration:1300,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=land; },350);
+  },2200); }
 function renderAll(){ renderHouse(); renderCShelf(); $("hideMean").checked=!!st.hide; document.body.classList.toggle("hide-meanings",!!st.hide); renderHoods(); renderMap(); updateMeter(); setMsg("info",""); nextCard(); checkUnlock(); renderBoard(); }
 renderAll();
 </script>
